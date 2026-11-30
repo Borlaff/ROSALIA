@@ -585,10 +585,6 @@ class exposure():
         print(output)
 
 
-#####################################################################################
-### Straylight ######################################################################
-#####################################################################################
-
     def save_flc(self, outname, data_list=None, wcs_list=None, keywords=None, extname=None, overwrite=True):
         if data_list is None: data_list = self.DATA
         if wcs_list is None: wcs_list = self.ASTROPYWCS
@@ -674,9 +670,8 @@ class exposure():
     from concurrent.futures import ProcessPoolExecutor
     @staticmethod
     def _parallel_roman_estimate_straylight_SCA(args):
-        data_shape, wcs, SCIEXT_i, filter_identity, ra_stars_outside, dec_stars_outside, cat_id_outside, source_id_outside, irradiance_stars, ra_point, dec_point, pa_point, verbose = args
+        wcs, SCIEXT_i, filter_identity, ra_stars_outside, dec_stars_outside, cat_id_outside, source_id_outside, irradiance_stars, ra_point, dec_point, pa_point, verbose = args
         return roman_estimate_straylight_SCA(
-            data_shape=data_shape,
             wcs=wcs,
             SCA=SCIEXT_i,
             filter_identity=filter_identity,
@@ -691,6 +686,10 @@ class exposure():
             verbose=verbose
         )
 
+
+#####################################################################################
+### Straylight ######################################################################
+#####################################################################################
 
     def straylight(self, catalog=None, g_mag_max=15, sun_block=False, resolution=1, verbose=False):
         #######################################
@@ -709,10 +708,12 @@ class exposure():
         # v4 - 22 October 2024. Adapting main_offender to accept Roman ASDF files.
         #      Nov 5 2024 - Roman Single SCA ASDF files now working in main_offender
         # v5 - 4 June 2026 - Adapted into a method of the exposure class. Now it can be used for any exposure, but the straylight estimation is currently only available for Roman/WFI exposures.
+        # v6 - 30 Novemeber 2026 - Transforming electrons to DN using Chris Hirata prescription. rs.telescopes.Roman.gain_wfi
         #######################################
 
         from astropy.io import fits 
 
+        # If the input image is a Hubble Space Telescope image 
         if self.TELESCOP.lower() == "hst":
             straylight_images= self.HST_straylight()
             mos_data, mos_wcs = generate_mosaic(data=straylight_images, astropywcs=self.ASTROPYWCS, resolution=None)
@@ -720,10 +721,9 @@ class exposure():
             save_fits(mos_data, self.output_name, mos_wcs)
             return(mos_data, mos_wcs)
 
+        # If the input image is a Roman Space Telescope WFI image 
         elif self.TELESCOP.lower() == "roman" or self.TELESCOP.lower() == "rst":
             # Find out which stars belong to each detector. 
-            
-
             if not hasattr(self, 'source_catalog'):
                 if catalog is None:
                     print(datetime.now().isoformat() + " > Fetching source catalog")
@@ -780,11 +780,6 @@ class exposure():
             ########################################
             # Here we estimate the stray-light
             ########################################
-            # Reset the Roman / WFI loading bar:
-            # rs.plots.ascii_progress_focal_plane.canvas = np.copy(rs.plots.ascii_progress_focal_plane.canvas_zero)
-            straylevel_all_SCAS = []
-
-
             # Running parallel computation # 
             straylevel_all_SCAS = []
             t = datetime.now()
@@ -910,7 +905,7 @@ class exposure():
 
             self.pdf_report_name = make_straylight_plots(RA_TARG=self.RA_TARG, 
                                         DEC_TARG=self.DEC_TARG, 
-                                        PA=self.PA, 
+                                        PA=self.PA, conversion_megajanskys=self.conversion_megajanskys,
                                         source_catalog=self.source_catalog, 
                                         ASTROPYWCS=self.ASTROPYWCS, 
                                         stray_flc_name=self.output_name, 
@@ -934,8 +929,10 @@ class exposure():
             print("Straylight modeling is currently only available for Roman/WFI exposures.")
             return(None)
 
+
+
 #####################################################################################
-### PSF         ########################################################################
+### PSF         #####################################################################
 #####################################################################################
 
 
@@ -1053,6 +1050,12 @@ class exposure():
         detectors, wcs_list = recover_roman_detectors_from_canvas(canvas, self.optimal_wcs, detector_wcs=self.ASTROPYWCS, pixscale=0.11)
         
         return detectors, wcs_list, canvas 
+
+
+#####################################################################################
+### ZODIACAL         ################################################################
+#####################################################################################
+
 
     def zodiacal(self, zodi_mode="stsci", verbose=False, output_name=None, output_units="e/s", resolution=1,
                  grid_method="random",step=1000,dointerpolate=True,docenteronly=False,doshow=True,

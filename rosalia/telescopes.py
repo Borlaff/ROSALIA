@@ -438,9 +438,11 @@ class Roman:
     """Nancy Grace Space Telescope properties class"""
     TELESCOP = "Roman"
     WFI_SCAs = np.array([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18])
+    gain_wfi = np.array([1.953004 , 1.7558289, 1.7456897, 1.819529 , 1.7362331, 1.6065521,
+                               1.9065304, 1.6538942, 1.6493847, 1.8893644, 1.8033291, 1.652869 ,
+                               1.8575425, 1.7607577, 1.7997215, 1.764394 , 1.4383798, 1.4545856]) # e/DN - Nov 20, 2026. https://github.com/RomanSpaceTelescope/RST_commissioning/tree/main/science_analysis/chirata
 
     mirror_radius = 1.2*u.meter
-
 
     def f(self):
         return 'ROSALIA Roman Space Telescope class'

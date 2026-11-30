@@ -240,8 +240,7 @@ def _test_run_rosalia_asdf(catalog, exposure_name_list, outname="TEST_rosalia_",
 
         # Reset the Roman / WFI loading bar:
         rs.plots.ascii_progress_focal_plane.canvas = rs.plots.ascii_progress_focal_plane.canvas_zero
-        test_stray = roman_estimate_straylight_SCA(data=exposure_identity["DATA"][0],
-                                                   wcs=exposure_identity["ASTROPYWCS"][0],
+        test_stray = roman_estimate_straylight_SCA(wcs=exposure_identity["ASTROPYWCS"][0],
                                                    SCA=exposure_identity["SCA"],
                                                    filter_identity=exposure_identity["FILTER_IDENTITY"],
                                                    ra_point=exposure_identity["RA_TARG"],
@@ -338,7 +337,7 @@ def roman_WFI_NDI_estimator_direct(ra_stars, dec_stars, ra_point, dec_point, pa_
 #################################################
 #################################################
 
-def roman_estimate_straylight_SCA(data_shape, wcs, SCA, filter_identity, ra_stars,
+def roman_estimate_straylight_SCA(wcs, SCA, filter_identity, ra_stars,
                                   dec_stars, irradiance_stars, cat_id,
                                   source_id, ra_point, dec_point, pa_point,
                                   verbose=False, loadingbar=False):
@@ -633,6 +632,9 @@ def roman_estimate_straylight_SCA(data_shape, wcs, SCA, filter_identity, ra_star
 
         # from scipy.interpolate import RegularGridInterpolator
         #f = RegularGridInterpolator((x_grid, y_grid), np.flip(ndi_fits[0].data, axis=1).T, bounds_error=False, fill_value=0)
+    
+    # Transform the straylight total from electrons / s to DN / s
+    straylight_total = straylight_total * rs.telescopes.Roman.gain_wfi[SCA-1]
 
     main_offender_db = pd.DataFrame({"SCA": len(straylight_total)*[SCA], 
                                      "xmid": subarray_locations_db["xmid"], "ymid": subarray_locations_db["ymid"],

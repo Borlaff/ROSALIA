@@ -7,14 +7,14 @@ from rosalia.utils import execute_cmd
 from noisechisel_torch import noisechisel
 
 def detect_sources(data_list):
-    detections = np.zeros([data_list[0].shape[0], data_list[0].shape[1], len(data_list)])
+    detections = np.zeros([data_list[0].shape[0], data_list[0].shape[1], len(data_list)], astype="int32")
     for i in tqdm(range(len(data_list))):
-        try:
-            res = noisechisel(data_list[i], device="cuda")   # or device="cpu", numthreads=8
-        except Exception as e:
-            print(f"Warning: {e}")
-            print("Fallback to CPUs.")
-            res = noisechisel(data_list[i], device="cpu", numthreads=np.max([os.cpu_count()-2,1]))   # or device="cpu", numthreads=8
+        #try:
+        res = noisechisel(data_list[i])   # or device="cpu", numthreads=8
+        #except Exception as e:
+        #    print(f"Warning: {e}")
+        #    print("Fallback to CPUs.")
+        # res = noisechisel(data_list[i], device="cpu", numthreads=np.max([os.cpu_count()-2,1]))   # or device="cpu", numthreads=8
         detections[:,:,i] = res.detections 
     return(detections)
 

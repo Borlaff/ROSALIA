@@ -201,8 +201,8 @@ def main_offender_find_fraction_of_map(mainoff_name, catalog):
     return(main_offender_db, multiline_text)
 
 #doshow: True to show plot
-def make_stray_plot(input_name, ext, filter_name=None, mode="normal", catalog=None, 
-                    vmin=None, vmax=None, 
+def make_stray_plot(input_name, ext, mode="normal", catalog=None, 
+                    vmin=None, vmax=None, conversion_megajanskys=None,
                     color_label = 'Surface brightness (mag arcsec$^{-2}$)',
                     cmap="RdYlBu", output_name=None, figsize=(10,7), mu_vmin=None, mu_vmax=None,
                     doshow=True):
@@ -217,10 +217,9 @@ def make_stray_plot(input_name, ext, filter_name=None, mode="normal", catalog=No
 
     # Plot zone
     fig, ax = plt.subplots(figsize=figsize, subplot_kw=dict(projection=wcs))
-    if mode == "fe2mu":
+    if mode == "mu":
         # print("DEMO WARNING: make_stray_plot is Assuming F129.")
-        data = rs.detectors.fe2mu(data, telescope="Roman", instrument="WFI", filter_name=filter_name)
-
+        data = -2.5*np.log10(data*conversion_megajanskys*rs.constants.MJysr_to_Jyarcsec2) + 8.9 # rs.detectors.fe2mu(data, telescope="Roman", instrument="WFI", filter_name=filter_name)
 
     data[np.isinf(data)] = np.nan
     data[data == 0] = np.nan
@@ -228,7 +227,7 @@ def make_stray_plot(input_name, ext, filter_name=None, mode="normal", catalog=No
     vmin = np.nanpercentile(data, 5)
     vmax = np.nanpercentile(data, 95)
 
-    if mode == "fe2mu" and (mu_vmin is not None) and (mu_vmax is not None):
+    if mode == "mu" and (mu_vmin is not None) and (mu_vmax is not None):
         vmin = mu_vmin
         vmax = mu_vmax
 
@@ -491,18 +490,20 @@ def plot_stray_and_ndi_map(stray_name, star_catalog, ra_point, dec_point, pa_poi
 
 
 
-def make_straylight_plots(RA_TARG, DEC_TARG, PA, source_catalog, ASTROPYWCS, stray_flc_name, scaled_stray_drz_name,
+def make_straylight_plots(RA_TARG, DEC_TARG, PA, conversion_megajanskys, source_catalog, ASTROPYWCS, stray_flc_name, scaled_stray_drz_name,
                           scaled_main_off_name, filter_name, figsize=(10,7), mu_vmin = None, mu_vmax = None, verbose=1): 
     # Make the plots. 
     if verbose > 0: print("Plot: Stray-light surface brightness magnitude.")
-    fe2mu_png = rs.plots.make_stray_plot(input_name=scaled_stray_drz_name,
-                                         ext=0, filter_name=filter_name, mode="fe2mu",
+    fe2mu_png = rs.plots.make_stray_plot(input_name=scaled_stray_drz_name, 
+                                         ext=0, 
+                                         conversion_megajanskys=conversion_megajanskys,
+                                         filter_name=filter_name, mode="mu", 
                                          color_label = "Surface brightness (mag arcsec$^{-2}$)",
                                          figsize=figsize, mu_vmin=mu_vmin, mu_vmax=mu_vmax)
 
     if verbose > 0: print("Plot: Stray-light surface brightness flux.")
     fe_png = rs.plots.make_stray_plot(input_name=scaled_stray_drz_name, ext=0, filter_name=filter_name, mode="fe", 
-                                      color_label = "Flux (e/s/px)", cmap="RdYlBu_r", figsize=figsize)
+                                      color_label = "Flux (DN/s)", cmap="RdYlBu_r", figsize=figsize)
 
     if verbose > 0: print("Plot: Main offender map.")
     main_offender_png = rs.plots.make_stray_plot(input_name=scaled_main_off_name, 
@@ -514,11 +515,11 @@ def make_straylight_plots(RA_TARG, DEC_TARG, PA, source_catalog, ASTROPYWCS, str
     
     if verbose > 0: print("Plot: Source environment map.")
     stars_around_png = rs.plots.make_stars_around_plot(catalog=source_catalog, 
-                                                           astropywcs_list = ASTROPYWCS, 
-                                                           RA_TARG=RA_TARG, 
-                                                           DEC_TARG=DEC_TARG, 
-                                                           output_name=stray_flc_name.replace(".fits", "_stars_close.png"), 
-                                                           figsize=figsize)
+                                                       astropywcs_list = ASTROPYWCS, 
+                                                       RA_TARG=RA_TARG, 
+                                                       DEC_TARG=DEC_TARG, 
+                                                       output_name=stray_flc_name.replace(".fits", "_stars_close.png"), 
+                                                       figsize=figsize)
 
 
     if verbose > 0: print("Plot: Location of Main offenders on NDI map.")

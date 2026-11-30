@@ -170,7 +170,7 @@ class APT():
 
 class query():
     ################
-    def stream_roman_mast(products, row=0):
+    def download_roman_mast(products, row=0):
         missions = MastMissions(mission='roman')
         token = os.getenv("MAST_API_TOKEN")    
         missions.login(token=token)
@@ -200,7 +200,7 @@ class query():
 
     def roman_query(fileSetName=None, criteria=None, coordinates=None, radius=None, filter=None,  
                     mindate=None, detector=None, file_suffix="_cal",
-                    pack_exposures=True, limit=10000, find_ssos=True, verbose=False):
+                    pack_exposures=True, limit=10000, find_ssos=True, verbose=False, MAST_API_TOKEN=None):
 
         """
         # Create a dictionary of search criteria
@@ -231,7 +231,10 @@ class query():
         missions = MastMissions(mission='roman')
 
         # Login to search and retrieve Roman data
-        token = os.getenv("MAST_API_TOKEN")    
+        if MAST_API_TOKEN is not None:
+            token = MAST_API_TOKEN
+        else:
+            token = os.getenv("MAST_API_TOKEN")    
         missions.login(token=token)
                     
         print(f'Mission: {missions.mission}')

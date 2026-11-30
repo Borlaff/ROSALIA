@@ -14,7 +14,7 @@ from astroquery.jplhorizons import Horizons
 
 def get_heliocoords(mjd, body):
     jpl_code_body = get_jpl_observer_name(body)
-
+    print(jpl_code_body)
     try:
         jpl_horizons_query = Horizons(id=jpl_code_body, epochs=Time(mjd, format="mjd").jd)
         vectors = jpl_horizons_query.vectors()
@@ -61,7 +61,7 @@ def get_heliocentric_position_body(mjd, body="earth"):
 
 def get_jpl_observer_name(observer_name):
     if observer_name.lower() == "l2": return("32")
-    if observer_name.lower() == "hst" or observer_name.lower() == "hubble": return("500@-48")
+    if observer_name.lower() == "hst" or observer_name.lower() == "hubble": return("-48")#return("500@-48")
     if observer_name.lower() == "jwst": return("500@-170")
     if observer_name.lower() == "rst" or observer_name.lower() == "roman": return("-211")
     if observer_name.lower() == "euclid": return("500@-680")
