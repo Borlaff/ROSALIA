@@ -17,7 +17,7 @@ from tqdm import tqdm
 from contextlib import redirect_stdout, redirect_stderr
 
 ############################
-def _parallel_stream_list_or_table_for_inspector(i, input_name, lite):
+def _parallel_stream_list_or_table_for_inspector(i, input_name, roman_mast_mission, lite):
     """
     Worker function to process an individual index based on explicitly passed parameters.
     
@@ -30,17 +30,6 @@ def _parallel_stream_list_or_table_for_inspector(i, input_name, lite):
     - exposure_identity: The inspected exposure identity result.
     """
     exposure_identity = None
-
-   
-
-    # MastMissions is a very noisy function, so we will suppress the output.
-    with open(os.devnull, 'w') as fnull:
-        # Suppress stdout only (use redirect_stderr(fnull) as well to hide errors)
-        with redirect_stdout(fnull):
-            roman_mast_mission = MastMissions(mission='roman')
-            token = os.getenv("MAST_API_TOKEN") 
-            roman_mast_mission.login(token=token)# noisy_function()
-
 
     # Handle list input
     if isinstance(input_name, (list,)):
@@ -115,10 +104,13 @@ def exposure_inspector(input_name, verbose=False, lite=False, parallel=True):
     # isinstance("Hello", (float, int, str, list, dict, tuple))     
     if isinstance(input_name, (list, Table)):
 
-        roman_mast_mission = MastMissions(mission='roman')
-        token = os.getenv("MAST_API_TOKEN")    
-        roman_mast_mission.login(token=token)
-
+    # MastMissions is a very noisy function, so we will suppress the output.
+    with open(os.devnull, 'w') as fnull:
+        # Suppress stdout only (use redirect_stderr(fnull) as well to hide errors)
+        with redirect_stdout(fnull):
+            roman_mast_mission = MastMissions(mission='roman')
+            token = os.getenv("MAST_API_TOKEN") 
+            roman_mast_mission.login(token=token)# noisy_function()
 
         exposure_identities = []
         pbar = tqdm(range(len(input_name)))
@@ -145,7 +137,7 @@ def exposure_inspector(input_name, verbose=False, lite=False, parallel=True):
             # Define the number of concurrent workers (adjust as needed for network/system capacity)
             max_workers = np.max([os.cpu_count()-2, 1]) # Default to 4 if os.cpu_count() returns None
             # Bind the static arguments (input_name and lite) to create a single-argument callable for executor.map
-            worker_func = functools.partial(_parallel_stream_list_or_table_for_inspector, input_name=input_name, lite=lite)
+            worker_func = functools.partial(_parallel_stream_list_or_table_for_inspector, input_name=input_name, lite=lite, roman_mast_mission=roman_mast_mission)
             # Execute tasks concurrently while preserving index order
             with ThreadPoolExecutor(max_workers=max_workers) as executor:
                 # executor.map passes each index from range(len(input_name)) as the first argument to worker_func
