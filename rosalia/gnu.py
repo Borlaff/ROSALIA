@@ -8,7 +8,9 @@ from noisechisel_torch import noisechisel
 
 def detect_sources(data_list):
     detections = np.zeros([data_list[0].shape[0], data_list[0].shape[1], len(data_list)], dtype="int32")
-    for i in tqdm(range(len(data_list))):
+    pbar = tqdm(range(len(data_list)))
+    for i in pbar:
+        pbar.set_description("Detecting sources ")
         #try:
         res = noisechisel(data_list[i])   # or device="cpu", numthreads=8
         #except Exception as e:
