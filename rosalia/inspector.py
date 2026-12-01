@@ -31,13 +31,14 @@ def _parallel_stream_list_or_table_for_inspector(i, input_name, lite):
     """
     exposure_identity = None
 
-    roman_mast_mission = MastMissions(mission='roman')
-    token = os.getenv("MAST_API_TOKEN")    
+   
 
     # MastMissions is a very noisy function, so we will suppress the output.
     with open(os.devnull, 'w') as fnull:
         # Suppress stdout only (use redirect_stderr(fnull) as well to hide errors)
         with redirect_stdout(fnull):
+            roman_mast_mission = MastMissions(mission='roman')
+            token = os.getenv("MAST_API_TOKEN") 
             roman_mast_mission.login(token=token)# noisy_function()
 
 
