@@ -12,7 +12,6 @@ from astropy.table import Table
 import os
 import astropy.units as u
 from astroquery.mast import MastMissions
-
 from concurrent.futures import ThreadPoolExecutor
 import functools
 from tqdm import tqdm

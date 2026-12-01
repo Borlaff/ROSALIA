@@ -230,7 +230,7 @@ class exposure():
                     self.FPA_NEAR_RADIUS = 0.6 # Temporary fix until 'target.ra' 'target.dec' are fixed -> Switch to self.get_max_angular_size() when done (Borlaff - Sept 23, 2026)
 
                     # Get the background components ready
-                    self.ZODIBKG = stsci_zody_wrapper(ra=self.RA_SCA, dec=self.DEC_SCA, expstart=self.EXPSTART, filter_identity=self.FILTER_IDENTITY)/self.conversion_megajanskys # In DN/s
+                    self.ZODIBKG = np.array(stsci_zody_wrapper(ra=self.RA_SCA, dec=self.DEC_SCA, expstart=self.EXPSTART, filter_identity=self.FILTER_IDENTITY))/np.array(self.conversion_megajanskys) # In DN/s
 
                     THERMAL = np.zeros(len(self.SCA))
                     for SCA in self.SCA:
