@@ -137,7 +137,7 @@ def get_zodiacal_background(astropywcs, wavelength=None,
                             expstart=None, step=1000, zodi_mode="stsci",
                             obspos = None,
                             nbins_wavelength=20, obslocin=3, grid_method="random",
-                            output_units=None, verbose=False, dointerpolate=True,docenteronly=False):
+                            verbose=False, dointerpolate=True,docenteronly=False):
 
     # Keywords for IRSA background query:
     # Check: https://irsa.ipac.caltech.edu/applications/BackgroundModel/docs/dustProgramInterface.html
@@ -254,26 +254,27 @@ def get_zodiacal_background(astropywcs, wavelength=None,
         zody_interp = zody_MJysr
 
     zody_interp = zody_interp*(u.MJy * u.steradian**-1)
-
-    if output_units == "e/s":
-        if verbose: print("Output units:" + output_units)
-
-        zody_interp = MJysr_to_Jyarcsec2*zody_interp # Jy/arcsec2
-        mu = -2.5*np.log10(zody_interp.value)+8.9
-        zody_interp = mu2fe(mu=mu,
-                                         instrument="WFI",
-                                         filter_name=wavelength["wavelength"],
-                                         telescope="Roman",
-                                         verbose=verbose)
-
-
-        if verbose: print("Output units: e/s")
-
-    else:
-        if output_units != "MJy/Sr":
-            print('Unknown output units. Using MJy/Sr by default.')
-
-        if verbose: print("Output units: MJy/Sr")
+    # 
+    # DEPRECATED - Output shall be always on MJy/sr units. 
+    #if output_units == "e/s":
+    #    if verbose: print("Output units:" + output_units)
+    #
+    #    zody_interp = MJysr_to_Jyarcsec2*zody_interp # Jy/arcsec2
+    #    mu = -2.5*np.log10(zody_interp.value)+8.9
+    #    zody_interp = mu2fe(mu=mu,
+    #                                     instrument="WFI",
+    #                                     filter_name=wavelength["wavelength"],
+    #                                     telescope="Roman",
+    #                                     verbose=verbose)
+    #
+    #
+    #     if verbose: print("Output units: e/s")
+    #
+    #else:
+    #    if output_units != "MJy/Sr":
+    #        print('Unknown output units. Using MJy/Sr by default.')
+    #
+    #    if verbose: print("Output units: MJy/Sr")
 
     return(zody_interp.T)
 
