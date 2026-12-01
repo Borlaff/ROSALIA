@@ -217,6 +217,9 @@ class exposure():
                     # print("Pointing currently estimated through pysiaf and quaternion. This is a temporary fix until MAST fixes the RA_TARG, DEC_TARG, PA keywords in the Roman/WFI fits files.")
                     self.quaternion = exposure_identity['quaternion']
                     self.attitude = quaternion_to_WFICEN(self.quaternion[0])
+                    self.RA_SCA = self.RA_TARG
+                    self.DEC_SCA = self.DEC_TARG
+                    self.PA_SCA = self.PA
                     self.RA_TARG = self.attitude["ra_wficen"]
                     self.DEC_TARG = self.attitude["dec_wficen"]
                     self.PA = self.attitude["pa_wficen"] - 60
@@ -603,6 +606,8 @@ class exposure():
 
             header["EXTNAME"] = "SCI"
             header["SCA"] = self.SCA[i]
+            header["MJYSR"] = self.conversion_megajanskys[i]
+            header["GAIN"] = Roman.gain_wfi[i]
             header["RA_TARG"] = self.RA_TARG
             header["DEC_TARG"] = self.DEC_TARG
             header["EXPSTART"] = self.EXPSTART
@@ -869,14 +874,14 @@ class exposure():
             self.stray_drz_name = self.output_name.replace(".fits","_drz.fits")
             for i in range(len(straylevel_list)):
                 straylevel_list[i] = straylevel_list[i]*self.conversion_megajanskys[i]
-            self.save_lv3(outname=self.stray_drz_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
+            self.save_lvl3(outname=self.stray_drz_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
 
             # Save the main-offender FLC file
             self.save_lvl2(outname=self.main_offender_output_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords)
 
             # Save the main-offender DRZ file 
             self.mainoff_drz_name = self.main_offender_output_name.replace(".fits","_drz.fits")
-            self.save_lv3(outname=self.mainoff_drz_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
+            self.save_lvl3(outname=self.mainoff_drz_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
 
             # --------------
             # We need to apply one extra correction to the Main_offender DRZ file
