@@ -234,7 +234,7 @@ class exposure():
 
                     THERMAL = np.zeros(len(self.SCA))
                     for SCA in self.SCA:
-                        THERMAL[SCA-1] = get_thermal_background(bandpass=self.FILTER_IDENTITY["wavelength"], SCA=SCA, average=True)/Roman.gain_wfi
+                        THERMAL[SCA-1] = get_thermal_background(bandpass=self.FILTER_IDENTITY["wavelength"], SCA=SCA, average=True)/Roman.gain_wfi[SCA-1] # In DN/s
                     self.THERMAL = THERMAL # In DN/s 
 
                 if self.TELESCOP.lower() == "hst":

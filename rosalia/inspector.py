@@ -1,6 +1,5 @@
 import os
 import glob
-import token
 import asdf
 import s3fs
 from tqdm import tqdm
