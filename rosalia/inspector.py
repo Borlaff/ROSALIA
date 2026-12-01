@@ -30,7 +30,10 @@ def _parallel_stream_list_or_table_for_inspector(i, input_name, lite):
     - exposure_identity: The inspected exposure identity result.
     """
     exposure_identity = None
-    
+    roman_mast_mission = MastMissions(mission='roman')
+    token = os.getenv("MAST_API_TOKEN")    
+    roman_mast_mission.login(token=token)
+
     # Handle list input
     if isinstance(input_name, (list,)):
         exposure_identity = rs.inspector.exposure_inspector(input_name[i], lite=lite)
