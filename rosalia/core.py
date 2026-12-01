@@ -1105,14 +1105,14 @@ class exposure():
         if doplots:
             # Save the Zodiacal light DRZ file
             self.save_lvl3(outname=self.drz_zody_name, data_list=zodiacal_background_list, 
-                          conversion_megajanskys=self.conversion_megajanskys,
-                          wcs_list=self.ASTROPYWCS, resolution=resolution)
+                           conversion_megajanskys=[1]*len(zodiacal_background_list),  # Zodiacal light is already in MJy/sr, so no conversion needed
+                           wcs_list=self.ASTROPYWCS, resolution=resolution)
 
             make_stray_plot(input_name=self.drz_zody_name, ext=0, mode="mjysr",
                                         color_label = "Flux (MJy/Sr)", cmap="RdYlBu_r", figsize=(10,7), doshow=doshow)
 
             make_stray_plot(input_name=self.drz_zody_name, ext=0, mode="mu",
-                                        vmin=None, vmax=None, conversion_megajanskys=self.conversion_megajanskys,
+                                        vmin=None, vmax=None,
                                         color_label = 'Surface brightness (mag arcsec$^{-2}$)',
                                         cmap="RdYlBu", output_name=None, figsize=(10,7), mu_vmin=None, mu_vmax=None, doshow=doshow)
         #otherwise rs.sky.get_zodiacal_background returns in units of MJy/Sr
