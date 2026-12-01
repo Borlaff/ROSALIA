@@ -1064,13 +1064,13 @@ class exposure():
 
 
     def zodiacal(self, zodi_mode="stsci", verbose=False, output_name=None, resolution=1,
-                 grid_method="random",step=1000,dointerpolate=True,docenteronly=False,doshow=True,
-                 dofits=True,doplots=True):
+                 grid_method="random", step=1000, dointerpolate=True, docenteronly=False, doshow=True,
+                 dofits=True, doplots=True):
 
 
         nSCIEXTS = len(self.SCIEXTS)
         # Make the Roman Dummy image
-        roman_dummy_name = self.FILENAME 
+        # roman_dummy_name = self.FILENAME 
         if output_name is None:
             # output_name = self.FILENAME.replace(".fits", "_zody.fits").replace(".asdf", "_zody.fits")
             output_name = self.ROOTNAME + "_zodi.fits"
@@ -1078,18 +1078,18 @@ class exposure():
         zodiacal_background_list = []
         zodiacal_background_unit_list = []
 
-        print("Computing Zodiacal light...")
+        if verbose: print("Computing Zodiacal light...")
         for i in tqdm(range(nSCIEXTS)):
             zodiacal_background = get_zodiacal_background(astropywcs=self.ASTROPYWCS[i],
-                                                                 wavelength=self.FILTER_IDENTITY,
-                                                                 expstart=self.EXPSTART,
-                                                                 step=step, zodi_mode=zodi_mode,
-                                                                 nbins_wavelength=10, obslocin=0,
-                                                                 grid_method=grid_method,
-                                                                 obspos = self.XYZ_HELIO_POS,
-                                                                 dointerpolate=dointerpolate,
-                                                                 docenteronly=docenteronly,
-                                                                 verbose=verbose)
+                                                          wavelength=self.FILTER_IDENTITY,
+                                                          expstart=self.EXPSTART,
+                                                          step=step, zodi_mode=zodi_mode,
+                                                          nbins_wavelength=10, obslocin=0,
+                                                          grid_method=grid_method,
+                                                          obspos = self.XYZ_HELIO_POS,
+                                                          dointerpolate=dointerpolate,
+                                                          docenteronly=docenteronly,
+                                                          verbose=verbose)
 
             zodiacal_background_list.append(zodiacal_background.value)
             zodiacal_background_unit_list.append(zodiacal_background.unit.to_string())
@@ -1100,11 +1100,11 @@ class exposure():
         self.drz_zody_name = output_name.replace(".fits","_drz.fits")
         if dofits:
             self.save_lvl2(outname=output_name, data_list=zodiacal_background_list, wcs_list=self.ASTROPYWCS)
-            print("Output saved in: " + output_name)
+            if verbose: print("Output saved in: " + output_name)
 
         if doplots:
             # Save the Zodiacal light DRZ file
-            self.save_lv3(outname=self.drz_zody_name, data_list=zodiacal_background_list, 
+            self.save_lvl3(outname=self.drz_zody_name, data_list=zodiacal_background_list, 
                           conversion_megajanskys=self.conversion_megajanskys,
                           wcs_list=self.ASTROPYWCS, resolution=resolution)
 
