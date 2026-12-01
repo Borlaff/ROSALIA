@@ -104,13 +104,13 @@ def exposure_inspector(input_name, verbose=False, lite=False, parallel=True):
     # isinstance("Hello", (float, int, str, list, dict, tuple))     
     if isinstance(input_name, (list, Table)):
 
-    # MastMissions is a very noisy function, so we will suppress the output.
-    with open(os.devnull, 'w') as fnull:
-        # Suppress stdout only (use redirect_stderr(fnull) as well to hide errors)
-        with redirect_stdout(fnull):
-            roman_mast_mission = MastMissions(mission='roman')
-            token = os.getenv("MAST_API_TOKEN") 
-            roman_mast_mission.login(token=token)# noisy_function()
+        # MastMissions is a very noisy function, so we will suppress the output.
+        with open(os.devnull, 'w') as fnull:
+            # Suppress stdout only (use redirect_stderr(fnull) as well to hide errors)
+            with redirect_stdout(fnull):
+                roman_mast_mission = MastMissions(mission='roman')
+                token = os.getenv("MAST_API_TOKEN") 
+                roman_mast_mission.login(token=token)# noisy_function()
 
         exposure_identities = []
         pbar = tqdm(range(len(input_name)))
