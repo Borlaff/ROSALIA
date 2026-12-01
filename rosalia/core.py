@@ -26,10 +26,10 @@ from rosalia.roman import create_roman_dummy, roman_estimate_straylight_SCA
 from rosalia.hst import hst_estimate_straylight_SCA
 from rosalia.mosaics import generate_mosaic, find_mosaic_wcs
 from rosalia.plots import Loader, make_straylight_plots, make_stray_plot
-from rosalia.sky import get_zodiacal_background
+from rosalia.sky import get_zodiacal_background, stsci_zody_wrapper
 from rosalia.attitude import quaternion_to_WFICEN
 from rosalia.telescopes import Roman
-from rosalia.sso import sso_interpolators
+from rosalia.thermal import get_thermal_background
 
 import logging
 logger = logging.getLogger()
@@ -190,6 +190,7 @@ class exposure():
             self.ASTROPYWCS = exposure_identity['ASTROPYWCS']
             self.FILETYPE = exposure_identity['FILETYPE']
 
+
             # Get the coordinates of the Sun, Earth, and Moon
             # rs.sso.sso_interpolators()
 
@@ -227,6 +228,14 @@ class exposure():
                                          exposure_identity['spatial_y'][0]*u.km.to("AU"), 
                                          exposure_identity['spatial_z'][0]*u.km.to("AU")]*u.AU # in AU.
                     self.FPA_NEAR_RADIUS = 0.6 # Temporary fix until 'target.ra' 'target.dec' are fixed -> Switch to self.get_max_angular_size() when done (Borlaff - Sept 23, 2026)
+
+                    # Get the background components ready
+                    self.ZODIBKG = stsci_zody_wrapper(ra=self.RA_SCA, dec=self.DEC_SCA, expstart=self.EXPSTART, filter_identity=self.FILTER_IDENTITY)
+
+                    THERMAL = np.zeros(len(self.SCA))
+                    for SCA in self.SCA:
+                        THERMAL[SCA-1] = get_thermal_background(bandpass=self.FILTER_IDENTITY["wavelength"], SCA=SCA)
+                    self.THERMAL = THERMAL
 
                 if self.TELESCOP.lower() == "hst":
                     self.RA_TARG = exposure_identity["RA_TARG"]
@@ -619,11 +628,11 @@ class exposure():
             headers_output.append(header)
 
         save_fits(array=data_list, 
-                           name=outname, 
-                           header=headers_output,
-                           extname=extname, 
-                           overwrite=overwrite, 
-                           output_verify='silentfix')        
+                    name=outname, 
+                    header=headers_output,
+                    extname=extname, 
+                    overwrite=overwrite, 
+                    output_verify='silentfix')        
 
         return(outname)
         
@@ -1084,7 +1093,9 @@ class exposure():
         zodiacal_background_unit_list = []
 
         if verbose: print("Computing Zodiacal light...")
-        for i in tqdm(range(nSCIEXTS)):
+        pbar = tqdm(range(nSCIEXTS)) # tqdm(range(len(input_name)))
+        for i in pbar:
+            pbar.set_description("Retrieving zodiacal light ")
             zodiacal_background = get_zodiacal_background(astropywcs=self.ASTROPYWCS[i],
                                                           wavelength=self.FILTER_IDENTITY,
                                                           expstart=self.EXPSTART,

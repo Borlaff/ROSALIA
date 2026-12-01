@@ -152,17 +152,16 @@ def get_zodiacal_background(astropywcs, wavelength=None,
     # ido_viewin 	char 	0 or 1 	0 = find zodiacal on Day; 1 = find median zodiacal over a likely viewing range (defaults to 1, see Help).
     # docenteronly: set True, if want ever single gridpoint to be the value of zodiacal background at the center of the
     #   detector: this sets a uniform value so reduce artifacts when subtracted
-
     # Step zero: Check the wavelength variable.
     # If it is string, it might be a filter name.
     # Look for it in the library FILTERS
     # Check that ra and dec arguments are in array
+
     if isinstance(wavelength, (dict)):
 
         rebinned_filter_curve = rebin_transmission_curve(wavelength["wavelength_bins"],wavelength["transmission_bins"],
                                                          nbins=nbins_wavelength, verbose=verbose)
         rebinned_transmission = rebinned_filter_curve["rebinned_transmission"]
-
 
         # Stored filter curves are in Angstrom
         rebinned_wavelength   = np.array(rebinned_filter_curve["rebinned_wavelength"])*u.angstrom
@@ -206,10 +205,10 @@ def get_zodiacal_background(astropywcs, wavelength=None,
 
     # Then we query IRSA to get the Zody surface brightness at those positions and time
     if verbose:
-        print("Year: " + str(year))
-        print("Day: " + str(day))
-        print("RA: " + str(np.median(detector_grid["grid_world"][0])))
-        print("DEC: " + str(np.median(detector_grid["grid_world"][1])))
+        print("Year: " +  str(year))
+        print("Day: "  +  str(day))
+        print("RA: "   +  str(np.median(detector_grid["grid_world"][0])))
+        print("DEC: "  +  str(np.median(detector_grid["grid_world"][1])))
 
     # For each wavelength bin, we do this query
     if zodi_mode.lower() == "irsa":
@@ -233,6 +232,9 @@ def get_zodiacal_background(astropywcs, wavelength=None,
         if zodi_mode != 'stsci':
             print('Unknown zodiacal light model. Using STSci by default.')
         if verbose: print("Zodiacal light model: STScI")
+
+        
+
         zody_MJysr = stsci_zody(ra=rain,
                                  dec=decin,
                                  wavelength=rebinned_wavelength.to("um").value,
@@ -365,6 +367,44 @@ def zodipy_zody(ra, dec, wavelength, weights, expstart, obspos="earth"):
 
 
 #########################################
+
+
+def stsci_zody_wrapper(ra, dec, expstart, filter_identity, verbose=False):
+    """
+    Compute the average zodiacal light for a given exposure.
+
+    Parameters
+    ----------
+    ra : float
+        The right ascension of the exposure.
+    dec : float
+        The declination of the exposure.
+    expstart : float
+        The start time of the exposure.
+    filter_identity : dict
+        The filter identity information.
+    verbose : bool, optional
+        If True, print additional information (default is False).
+
+    Returns
+    -------
+    zody_MJysr : float
+        The average zodiacal light in MJy/sr.
+    """
+    rebinned_filter_curve = rebin_transmission_curve(filter_identity["wavelength_bins"],
+                                                            filter_identity["transmission_bins"],
+                                                            nbins=20, verbose=verbose)
+    rebinned_transmission = rebinned_filter_curve["rebinned_transmission"]    
+    rebinned_wavelength   = np.array(rebinned_filter_curve["rebinned_wavelength"])*u.angstrom # Stored filter curves are in Angstrom
+
+    zody_MJysr = stsci_zody(ra=ra,
+                            dec=dec,
+                            wavelength=rebinned_wavelength.to("um").value,
+                            weights=rebinned_transmission,
+                            expstart=expstart,verbose=verbose)
+    return(zody_MJysr)
+
+
 #implementing the STSci's zodiacal light model into rosalia
 def stsci_zody(ra, dec, wavelength, weights, expstart,verbose=False):
     """
@@ -491,10 +531,6 @@ class background:
     thresh : float, optional
         Background threshold (default 1.1)
     """
-
-    import copy
-
-
     def __init__(self, ra, dec,verbose):
         # Remote source (no local caching)
         # self.remote_dir = _CACHE["cache_dir"] #sln
@@ -689,5 +725,6 @@ class background:
         """Interpolate spectral data to a new wavelength grid."""
         f = interp1d(wave, specin, bounds_error=False, fill_value=fill)
         return f(new_wave)
+
 
 #########################################
