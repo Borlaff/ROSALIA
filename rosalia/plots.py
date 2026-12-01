@@ -202,7 +202,7 @@ def main_offender_find_fraction_of_map(mainoff_name, catalog):
 
 #doshow: True to show plot
 def make_stray_plot(input_name, ext, mode="normal", catalog=None, 
-                    vmin=None, vmax=None, conversion_megajanskys=None,
+                    vmin=None, vmax=None, 
                     color_label = 'Surface brightness (mag arcsec$^{-2}$)',
                     cmap="RdYlBu", output_name=None, figsize=(10,7), mu_vmin=None, mu_vmax=None,
                     doshow=True):
@@ -219,7 +219,7 @@ def make_stray_plot(input_name, ext, mode="normal", catalog=None,
     fig, ax = plt.subplots(figsize=figsize, subplot_kw=dict(projection=wcs))
     if mode == "mu":
         # print("DEMO WARNING: make_stray_plot is Assuming F129.")
-        data = -2.5*np.log10(data*conversion_megajanskys*rs.constants.MJysr_to_Jyarcsec2) + 8.9 # rs.detectors.fe2mu(data, telescope="Roman", instrument="WFI", filter_name=filter_name)
+        data = -2.5*np.log10(data*rs.constants.MJysr_to_Jyarcsec2) + 8.9 # rs.detectors.fe2mu(data, telescope="Roman", instrument="WFI", filter_name=filter_name)
 
     data[np.isinf(data)] = np.nan
     data[data == 0] = np.nan
@@ -496,7 +496,6 @@ def make_straylight_plots(RA_TARG, DEC_TARG, PA, conversion_megajanskys, source_
     if verbose > 0: print("Plot: Stray-light surface brightness magnitude.")
     fe2mu_png = rs.plots.make_stray_plot(input_name=scaled_stray_drz_name, 
                                          ext=0, 
-                                         conversion_megajanskys=conversion_megajanskys,
                                          filter_name=filter_name, mode="mu", 
                                          color_label = "Surface brightness (mag arcsec$^{-2}$)",
                                          figsize=figsize, mu_vmin=mu_vmin, mu_vmax=mu_vmax)

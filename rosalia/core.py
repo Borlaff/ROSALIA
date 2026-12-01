@@ -585,7 +585,7 @@ class exposure():
         print(output)
 
 
-    def save_flc(self, outname, data_list=None, wcs_list=None, keywords=None, extname=None, overwrite=True):
+    def save_lvl2(self, outname, data_list=None, wcs_list=None, keywords=None, extname=None, overwrite=True):
         if data_list is None: data_list = self.DATA
         if wcs_list is None: wcs_list = self.ASTROPYWCS
         if keywords is None: keywords = self.fits_keywords
@@ -622,18 +622,24 @@ class exposure():
 
         return(outname)
         
-    def save_drz(self, outname=None, data_list=None, wcs_list=None, keywords=None, resolution=1, extname=None, overwrite=True):
+    def save_lvl3(self, outname=None, data_list=None, conversion_megajanskys=None, wcs_list=None, keywords=None, resolution=1, extname=None, overwrite=True):
         if outname is None: outname = self.ROOTNAME + "_drz.fits"
         if data_list is None: data_list = self.DATA
         if wcs_list is None: wcs_list = self.ASTROPYWCS
         if keywords is None: keywords = self.fits_keywords
+        if conversion_megajanskys is None: conversion_megajanskys = self.conversion_megajanskys
+
 
         if isinstance(keywords["DETECTOR"], (list,)):
             keywords["DETECTOR"] = longest_common_substring(self.DETECTOR)
 
+        # Transform the data to MJy/sr using the conversion factor
+        for i in range(len(data_list)):
+            data_list[i] = data_list[i] * conversion_megajanskys[i]
+
         lvl3_data, lvl3_header = generate_mosaic(data=data_list, astropywcs=wcs_list, resolution=resolution)
 
-        lvl3_header["EXTNAME"] = "DRZ"
+        lvl3_header["EXTNAME"] = "MOSAIC"
         lvl3_header["RA_TARG"] = self.RA_TARG[0] if isinstance(self.RA_TARG, (list,)) else self.RA_TARG
         lvl3_header["DEC_TARG"] = self.DEC_TARG[0] if isinstance(self.DEC_TARG, (list,)) else self.DEC_TARG
         lvl3_header["EXPSTART"] = self.EXPSTART
@@ -857,20 +863,20 @@ class exposure():
             ########################################
             # Stray-light
             # Save the stray-light FLC file
-            self.save_flc(outname=self.output_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords)
+            self.save_lvl2(outname=self.output_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords)
 
             # Save the stray-light DRZ file 
             self.stray_drz_name = self.output_name.replace(".fits","_drz.fits")
             for i in range(len(straylevel_list)):
                 straylevel_list[i] = straylevel_list[i]*self.conversion_megajanskys[i]
-            self.save_drz(outname=self.stray_drz_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords, resolution=resolution)
+            self.save_lv3(outname=self.stray_drz_name, data_list=straylevel_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
 
             # Save the main-offender FLC file
-            self.save_flc(outname=self.main_offender_output_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords)
+            self.save_lvl2(outname=self.main_offender_output_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords)
 
             # Save the main-offender DRZ file 
             self.mainoff_drz_name = self.main_offender_output_name.replace(".fits","_drz.fits")
-            self.save_drz(outname=self.mainoff_drz_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, keywords=self.fits_keywords, resolution=resolution)
+            self.save_lv3(outname=self.mainoff_drz_name, data_list=main_offender_list, wcs_list=self.ASTROPYWCS, conversion_megajanskys=self.conversion_megajanskys, keywords=self.fits_keywords, resolution=resolution)
 
             # --------------
             # We need to apply one extra correction to the Main_offender DRZ file
@@ -1093,12 +1099,14 @@ class exposure():
         ########################################
         self.drz_zody_name = output_name.replace(".fits","_drz.fits")
         if dofits:
-            self.save_flc(outname=output_name, data_list=zodiacal_background_list, wcs_list=self.ASTROPYWCS)
+            self.save_lvl2(outname=output_name, data_list=zodiacal_background_list, wcs_list=self.ASTROPYWCS)
             print("Output saved in: " + output_name)
 
         if doplots:
             # Save the Zodiacal light DRZ file
-            self.save_drz(outname=self.drz_zody_name, data_list=zodiacal_background_list, wcs_list=self.ASTROPYWCS, resolution=resolution)
+            self.save_lv3(outname=self.drz_zody_name, data_list=zodiacal_background_list, 
+                          conversion_megajanskys=self.conversion_megajanskys,
+                          wcs_list=self.ASTROPYWCS, resolution=resolution)
 
             make_stray_plot(input_name=self.drz_zody_name, ext=0, mode="mjysr",
                                         color_label = "Flux (MJy/Sr)", cmap="RdYlBu_r", figsize=(10,7), doshow=doshow)
