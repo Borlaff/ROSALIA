@@ -1,7 +1,7 @@
 import os
 import numpy as np
 from scipy.ndimage import zoom
-
+import bottleneck as bn
 class ThermalBackground:
     thermal = {"F062": [0.011, 0.011, 0.011, 0.012, 0.012, 0.012, 0.012, 0.012, 0.011, 0.012, 0.011, 0.012, 0.012, 0.012, 0.011, 0.012, 0.012, 0.012],
                "F087": [0.012, 0.012, 0.011,0.012, 0.012, 0.012, 0.013, 0.012, 0.012, 0.011, 0.012, 0.013, 0.011, 0.012, 0.011, 0.012, 0.012, 0.013], 
@@ -59,22 +59,29 @@ def read_sca_tables(filename):
     return sca_data
 
 
-def get_thermal_background(bandpass, SCA):
+def get_thermal_background(bandpass, SCA, average=False):
     # Example usage:
 
     if bandpass is "F146" or bandpass is "F213" or bandpass is "F184":
         filename = os.environ["ROSALIACACHE"] + "/CORE/THERMAL/"+bandpass+"_thermal.txt"   # your text file
         sca_tables = read_sca_tables(filename)
-        target_size = 4088
         SCAi = str(SCA).zfill(2)
         SCAkey = "SCA" + SCAi
-        zoom_factor = target_size / sca_tables[SCAkey].shape[0]
 
+        if average:
+            return(bn.nanmedian(sca_tables[SCAkey]))
+
+        target_size = 4088
+
+        zoom_factor = target_size / sca_tables[SCAkey].shape[0]
         upscaled = zoom(sca_tables[SCAkey], zoom_factor, order=3)  # cubic interpolation
         return(upscaled)   # (4088, 4088)
     
     else:
         thermal_per_sca = ThermalBackground.thermal[bandpass]
+        if average:
+            return(thermal_per_sca[SCA-1])
+
         thermal_background = np.zeros((4088,4088)) + thermal_per_sca[SCA-1]
         return(thermal_background)
         
