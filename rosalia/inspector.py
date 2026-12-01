@@ -13,9 +13,41 @@ import os
 import astropy.units as u
 from astroquery.mast import MastMissions
 
+from concurrent.futures import ThreadPoolExecutor
+import functools
+from tqdm import tqdm
 
 ############################
-def exposure_inspector(input_name, verbose=False, lite=False):
+def _parallel_stream_list_or_table_for_inspector(i, input_name, lite):
+    """
+    Worker function to process an individual index based on explicitly passed parameters.
+    
+    Parameters:
+    - i (int): Current index being processed.
+    - input_name (list or Table): The data structure containing exposure identifiers or metadata.
+    - lite (bool): Flag passed to the exposure inspector functions.
+    
+    Returns:
+    - exposure_identity: The inspected exposure identity result.
+    """
+    exposure_identity = None
+    
+    # Handle list input
+    if isinstance(input_name, (list,)):
+        exposure_identity = rs.inspector.exposure_inspector(input_name[i], lite=lite)
+        
+    # Handle Table input
+    elif isinstance(input_name, (Table,)):
+        # Retain check for WFI instrument
+        if input_name["instrument_name"][0].lower() == "wfi":
+            asdf_stream = roman_mast_mission.get_product(uri=input_name["uri"][i])
+            exposure_identity = rs.inspector.exposure_inspector_asdf(asdf_stream, lite=lite)
+            
+    return exposure_identity
+
+
+############################
+def exposure_inspector(input_name, verbose=False, lite=False, parallel=True):
     """
     exposure_inspector: 
     Inspects and returns critical information about the contents of an exposure telescope.
@@ -80,23 +112,34 @@ def exposure_inspector(input_name, verbose=False, lite=False):
 
         exposure_identities = []
         pbar = tqdm(range(len(input_name)))
+        # Pre-process Table column modification once before running threads to ensure thread safety
+        if isinstance(input_name, (Table,)):
+            if 'instrument_name_1' in input_name.colnames:
+                input_name["instrument_name"] = input_name["instrument_name_1"]
 
-        for i in pbar:
-            pbar.set_description("Retrieving exposure ")
-            if isinstance(input_name, (list,)): 
-                exposure_identity = rs.inspector.exposure_inspector(input_name[i], lite=lite)
-                
-            elif isinstance(input_name, (Table,)): 
-                #data_stream = rs.mast.query.stream_roman_mast(products=input_name, row=i)
-                #exposure_identity = rs.inspector.exposure_inspector(data_stream, lite=lite)
+        if not parallel: 
+            for i in pbar:
+                pbar.set_description("Retrieving exposure ")
+                if isinstance(input_name, (list,)): 
+                    exposure_identity = rs.inspector.exposure_inspector(input_name[i], lite=lite)
+                    
+                elif isinstance(input_name, (Table,)): 
+                    #data_stream = rs.mast.query.stream_roman_mast(products=input_name, row=i)
+                    #exposure_identity = rs.inspector.exposure_inspector(data_stream, lite=lite)
+                    if input_name["instrument_name"][0].lower() == "wfi":
+                        asdf_stream = roman_mast_mission.get_product(uri=input_name["uri"][i])
+                        exposure_identity = rs.inspector.exposure_inspector_asdf(asdf_stream, lite=lite)
+                exposure_identities.append(exposure_identity)
 
-                if 'instrument_name_1' in input_name.colnames:
-                    input_name["instrument_name"] = input_name["instrument_name_1"]
-
-                if input_name["instrument_name"][0].lower() == "wfi":
-                    asdf_stream = roman_mast_mission.get_product(uri=input_name["uri"][i])
-                    exposure_identity = rs.inspector.exposure_inspector_asdf(asdf_stream, lite=lite)
-            exposure_identities.append(exposure_identity)
+        if parallel:
+            # Define the number of concurrent workers (adjust as needed for network/system capacity)
+            max_workers = np.max([os.cpu_count()-2, 1]) # Default to 4 if os.cpu_count() returns None
+            # Bind the static arguments (input_name and lite) to create a single-argument callable for executor.map
+            worker_func = functools.partial(_parallel_stream_list_or_table_for_inspector, input_name=input_name, lite=lite)
+            # Execute tasks concurrently while preserving index order
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                # executor.map passes each index from range(len(input_name)) as the first argument to worker_func
+                exposure_identities = list(tqdm(executor.map(worker_func, range(len(input_name))), total=len(input_name), desc="Retrieving exposure "))
 
         exposure_identities = combine_dicts(exposure_identities)
         return(exposure_identities)

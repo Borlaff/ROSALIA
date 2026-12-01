@@ -106,7 +106,7 @@ class exposure():
 
     from astropy.io import fits
 
-    def __init__(self, filename=None, prefix="", observer=None, telescope=None):
+    def __init__(self, filename=None, prefix="", observer=None, telescope=None, parallel=True):
         import os 
         from astropy.wcs import WCS   
 
@@ -160,7 +160,7 @@ class exposure():
                                                 "_PA_" + '{:06.2f}'.format(self.PA) + ".fits"
 
         if filename is not None:
-            exposure_identity = exposure_inspector(filename, lite=False)
+            exposure_identity = exposure_inspector(filename, lite=False, parallel=parallel)
 
             self.DATA = exposure_identity['DATA']
             self.FILENAME = exposure_identity['FILENAME']
@@ -617,6 +617,8 @@ class exposure():
             header["SCA"] = self.SCA[i]
             header["MJYSR"] = self.conversion_megajanskys[i]
             header["GAIN"] = Roman.gain_wfi[i]
+            header["ZODIBKG"] = self.ZODIBKG[i]
+            header["THERMAL"] = self.THERMAL[i]
             header["RA_TARG"] = self.RA_TARG
             header["DEC_TARG"] = self.DEC_TARG
             header["EXPSTART"] = self.EXPSTART
