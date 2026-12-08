@@ -45,6 +45,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="mission.html">What is ROSALIA?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="measuringstray.html">Stray Light</a></li>
 <li class="toctree-l1"><a class="reference internal" href="zodiacal.html">Zodiacal Light</a></li>
@@ -281,7 +282,6 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#module-rosalia.sky">rosalia.sky module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.background"><code class="docutils literal notranslate"><span class="pre">background</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#rosalia.sky.background.copy"><code class="docutils literal notranslate"><span class="pre">background.copy</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.sky.background.interpolate_spec"><code class="docutils literal notranslate"><span class="pre">background.interpolate_spec()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.sky.background.modify_background"><code class="docutils literal notranslate"><span class="pre">background.modify_background()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.sky.background.myfile_from_healpix"><code class="docutils literal notranslate"><span class="pre">background.myfile_from_healpix()</span></code></a></li>
@@ -291,12 +291,12 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.get_healpix"><code class="docutils literal notranslate"><span class="pre">get_healpix()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.get_zodiacal_background"><code class="docutils literal notranslate"><span class="pre">get_zodiacal_background()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.gunagala_zody"><code class="docutils literal notranslate"><span class="pre">gunagala_zody()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.irsa_zody"><code class="docutils literal notranslate"><span class="pre">irsa_zody()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.rebin"><code class="docutils literal notranslate"><span class="pre">rebin()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.rebin_transmission_curve"><code class="docutils literal notranslate"><span class="pre">rebin_transmission_curve()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.remove_zodiacal_light_acs"><code class="docutils literal notranslate"><span class="pre">remove_zodiacal_light_acs()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.stsci_zody"><code class="docutils literal notranslate"><span class="pre">stsci_zody()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.stsci_zody_wrapper"><code class="docutils literal notranslate"><span class="pre">stsci_zody_wrapper()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sky.zodipy_zody"><code class="docutils literal notranslate"><span class="pre">zodipy_zody()</span></code></a></li>
 </ul>
 </li>
@@ -305,6 +305,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sso.get_SS0s_loc_magnitude"><code class="docutils literal notranslate"><span class="pre">get_SS0s_loc_magnitude()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sso.get_SSOs_ephemeris"><code class="docutils literal notranslate"><span class="pre">get_SSOs_ephemeris()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.sso.get_ephemeris"><code class="docutils literal notranslate"><span class="pre">get_ephemeris()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rosalia.sso.mast_products_find_distance_to_ssos"><code class="docutils literal notranslate"><span class="pre">mast_products_find_distance_to_ssos()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rosalia.sso.sso_interpolators"><code class="docutils literal notranslate"><span class="pre">sso_interpolators()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#module-rosalia.telescopes">rosalia.telescopes module</a><ul>
@@ -397,6 +399,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.WFI_SCAs"><code class="docutils literal notranslate"><span class="pre">Roman.WFI_SCAs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.f"><code class="docutils literal notranslate"><span class="pre">Roman.f()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.find_wfi_center_for_offset_target"><code class="docutils literal notranslate"><span class="pre">Roman.find_wfi_center_for_offset_target()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.gain_wfi"><code class="docutils literal notranslate"><span class="pre">Roman.gain_wfi</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.get_Gennaro_bestPA"><code class="docutils literal notranslate"><span class="pre">Roman.get_Gennaro_bestPA()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.get_bestPA"><code class="docutils literal notranslate"><span class="pre">Roman.get_bestPA()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rosalia.telescopes.Roman.get_filter"><code class="docutils literal notranslate"><span class="pre">Roman.get_filter()</span></code></a></li>
@@ -1504,12 +1507,12 @@ NDI (θ_DEG,λ_nm) = A(θ_DEG,λ_nm)*1/((1+[(θ_DEG/θ_1s )]^2))*((1+[(θ_DEG/θ
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.plots.make_stray_plot">
-<span class="sig-prename descclassname"><span class="pre">rosalia.plots.</span></span><span class="sig-name descname"><span class="pre">make_stray_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">catalog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Surface</span> <span class="pre">brightness</span> <span class="pre">(mag</span> <span class="pre">arcsec$^{-2}$)'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'RdYlBu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">7)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.plots.make_stray_plot" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">rosalia.plots.</span></span><span class="sig-name descname"><span class="pre">make_stray_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">catalog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Surface</span> <span class="pre">brightness</span> <span class="pre">(mag</span> <span class="pre">arcsec$^{-2}$)'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'RdYlBu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">7)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doshow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.plots.make_stray_plot" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.plots.make_straylight_plots">
-<span class="sig-prename descclassname"><span class="pre">rosalia.plots.</span></span><span class="sig-name descname"><span class="pre">make_straylight_plots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">RA_TARG</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DEC_TARG</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">PA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_catalog</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ASTROPYWCS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stray_flc_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled_stray_drz_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled_main_off_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">7)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.plots.make_straylight_plots" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">rosalia.plots.</span></span><span class="sig-name descname"><span class="pre">make_straylight_plots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">RA_TARG</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DEC_TARG</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">PA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conversion_megajanskys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_catalog</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ASTROPYWCS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stray_flc_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled_stray_drz_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled_main_off_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">7)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.plots.make_straylight_plots" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
@@ -2352,7 +2355,7 @@ it case by case.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.roman.roman_estimate_straylight_SCA">
-<span class="sig-prename descclassname"><span class="pre">rosalia.roman.</span></span><span class="sig-name descname"><span class="pre">roman_estimate_straylight_SCA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wcs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SCA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_identity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">irradiance_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loadingbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.roman.roman_estimate_straylight_SCA" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">rosalia.roman.</span></span><span class="sig-name descname"><span class="pre">roman_estimate_straylight_SCA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wcs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SCA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_identity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">irradiance_stars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pa_point</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loadingbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.roman.roman_estimate_straylight_SCA" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
@@ -2381,11 +2384,6 @@ directly from the online cache at STScI.</p>
 <dt>thresh<span class="classifier">float, optional</span></dt><dd><p>Background threshold (default 1.1)</p>
 </dd>
 </dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="rosalia.sky.background.copy">
-<span class="sig-name descname"><span class="pre">copy</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;module</span> <span class="pre">'copy'</span> <span class="pre">from</span> <span class="pre">'/Users/slnicker/miniforge3/envs/pyrs/lib/python3.12/copy.py'&gt;</span></span><a class="headerlink" href="#rosalia.sky.background.copy" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="rosalia.sky.background.interpolate_spec">
 <span class="sig-name descname"><span class="pre">interpolate_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">specin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_wave</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">nan</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.background.interpolate_spec" title="Link to this definition"></a></dt>
@@ -2429,24 +2427,8 @@ parse it into arrays, and return the structured dict.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.sky.get_zodiacal_background">
-<span class="sig-prename descclassname"><span class="pre">rosalia.sky.</span></span><span class="sig-name descname"><span class="pre">get_zodiacal_background</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">astropywcs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expstart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zodi_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'stsci'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obspos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbins_wavelength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obslocin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dointerpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.get_zodiacal_background" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">rosalia.sky.</span></span><span class="sig-name descname"><span class="pre">get_zodiacal_background</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">astropywcs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expstart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zodi_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'stsci'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obspos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbins_wavelength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obslocin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dointerpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docenteronly</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.get_zodiacal_background" title="Link to this definition"></a></dt>
 <dd></dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="rosalia.sky.gunagala_zody">
-<span class="sig-prename descclassname"><span class="pre">rosalia.sky.</span></span><span class="sig-name descname"><span class="pre">gunagala_zody</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.gunagala_zody" title="Link to this definition"></a></dt>
-<dd><p>This program makes use of the Gunagala Zodiacal model to estimate the
-Zodiacal light surface brightness in a given position, at a wavelength,
-day and year.</p>
-<p>Input:
-ra = Right ascension (degrees)
-dec = Declination (degrees)
-wavelength = wavelength (micron)
-year = year of the observation
-day = day of the observation</p>
-<p>Output:
-mu_zody = surface brightness in Jy arcsec-2</p>
-</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.sky.irsa_zody">
@@ -2486,6 +2468,34 @@ emission = surface brightness in MJy/sr</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="rosalia.sky.stsci_zody_wrapper">
+<span class="sig-prename descclassname"><span class="pre">rosalia.sky.</span></span><span class="sig-name descname"><span class="pre">stsci_zody_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expstart</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_identity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.stsci_zody_wrapper" title="Link to this definition"></a></dt>
+<dd><p>Compute the average zodiacal light for a given exposure.</p>
+<section id="id75">
+<h3>Parameters<a class="headerlink" href="#id75" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt>ra<span class="classifier">float</span></dt><dd><p>The right ascension of the exposure.</p>
+</dd>
+<dt>dec<span class="classifier">float</span></dt><dd><p>The declination of the exposure.</p>
+</dd>
+<dt>expstart<span class="classifier">float</span></dt><dd><p>The start time of the exposure.</p>
+</dd>
+<dt>filter_identity<span class="classifier">dict</span></dt><dd><p>The filter identity information.</p>
+</dd>
+<dt>verbose<span class="classifier">bool, optional</span></dt><dd><p>If True, print additional information (default is False).</p>
+</dd>
+</dl>
+</section>
+<section id="id76">
+<h3>Returns<a class="headerlink" href="#id76" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt>zody_MJysr<span class="classifier">float</span></dt><dd><p>The average zodiacal light in MJy/sr.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="rosalia.sky.zodipy_zody">
 <span class="sig-prename descclassname"><span class="pre">rosalia.sky.</span></span><span class="sig-name descname"><span class="pre">zodipy_zody</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expstart</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obspos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'earth'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sky.zodipy_zody" title="Link to this definition"></a></dt>
 <dd><p>This program makes use of the Zodipy Zodiacal model to estimate the
@@ -2521,6 +2531,22 @@ mu_zody = surface brightness in Jy arcsec-2</p>
 <dt class="sig sig-object py" id="rosalia.sso.get_ephemeris">
 <span class="sig-prename descclassname"><span class="pre">rosalia.sso.</span></span><span class="sig-name descname"><span class="pre">get_ephemeris</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">MJD</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sso.get_ephemeris" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rosalia.sso.mast_products_find_distance_to_ssos">
+<span class="sig-prename descclassname"><span class="pre">rosalia.sso.</span></span><span class="sig-name descname"><span class="pre">mast_products_find_distance_to_ssos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">products</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sso.mast_products_find_distance_to_ssos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rosalia.sso.sso_interpolators">
+<span class="sig-prename descclassname"><span class="pre">rosalia.sso.</span></span><span class="sig-name descname"><span class="pre">sso_interpolators</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">observer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'roman'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_epoch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2026-08-31'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_epoch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1h'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.sso.sso_interpolators" title="Link to this definition"></a></dt>
+<dd><p>_load_sso_interpolators: Generates a set of interpolators for the Solar System Objects from the POV of your observatory.</p>
+<p>input: 
+location: JPL/Horizons observatory code. Defaults to <a class="reference external" href="mailto:500&#37;&#52;&#48;-680">500<span>&#64;</span>-680</a> (Roman Space Telescope)
+start_epoch: Start of epheremis. Defaults to August 31st, 2026, launch date for Roman Space Telescope
+end_epoch: End of ephemeris. Defaults to today + 1 day. 
+step: Time resolution of the ephemeris: Default to 1h.</p>
+</dd></dl>
 
 </section>
 <section id="module-rosalia.telescopes">
@@ -3133,6 +3159,11 @@ M890    800.0 890.0 980.0</p>
 <span class="sig-name descname"><span class="pre">find_wfi_center_for_offset_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dec_target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mjd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">PA_wfi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.telescopes.Roman.find_wfi_center_for_offset_target" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="rosalia.telescopes.Roman.gain_wfi">
+<span class="sig-name descname"><span class="pre">gain_wfi</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">array([1.953004</span> <span class="pre">,</span> <span class="pre">1.7558289,</span> <span class="pre">1.7456897,</span> <span class="pre">1.819529</span> <span class="pre">,</span> <span class="pre">1.7362331,</span> <span class="pre">1.6065521,</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">1.9065304,</span> <span class="pre">1.6538942,</span> <span class="pre">1.6493847,</span> <span class="pre">1.8893644,</span> <span class="pre">1.8033291,</span> <span class="pre">1.652869</span> <span class="pre">,</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">1.8575425,</span> <span class="pre">1.7607577,</span> <span class="pre">1.7997215,</span> <span class="pre">1.764394</span> <span class="pre">,</span> <span class="pre">1.4383798,</span> <span class="pre">1.4545856])</span></span><a class="headerlink" href="#rosalia.telescopes.Roman.gain_wfi" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="rosalia.telescopes.Roman.get_Gennaro_bestPA">
 <span class="sig-name descname"><span class="pre">get_Gennaro_bestPA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mjd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.telescopes.Roman.get_Gennaro_bestPA" title="Link to this definition"></a></dt>
@@ -3167,8 +3198,8 @@ M890    800.0 890.0 980.0</p>
 <dt class="sig sig-object py" id="rosalia.telescopes.Roman.get_psf">
 <span class="sig-name descname"><span class="pre">get_psf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SCA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandpass</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SED</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'stpsf'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.telescopes.Roman.get_psf" title="Link to this definition"></a></dt>
 <dd><p>Generate a Roman WFI point-spread function for one detector position.</p>
-<section id="id75">
-<h3>Parameters<a class="headerlink" href="#id75" title="Link to this heading"></a></h3>
+<section id="id77">
+<h3>Parameters<a class="headerlink" href="#id77" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>position<span class="classifier">sequence of float</span></dt><dd><p>Two-dimensional detector coordinates <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> in pixels. These
 coordinates are passed to GalSim as the SCA position at which the
@@ -3195,8 +3226,8 @@ Currently supports:
 </dd>
 </dl>
 </section>
-<section id="id76">
-<h3>Returns<a class="headerlink" href="#id76" title="Link to this heading"></a></h3>
+<section id="id78">
+<h3>Returns<a class="headerlink" href="#id78" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>astropy.io.fits.PrimaryHDU</dt><dd><p>The rendered PSF image in the primary HDU. The image is produced
 with GalSim’s Roman PSF model and has the default output image
@@ -3204,8 +3235,8 @@ size used by <code class="docutils literal notranslate"><span class="pre">drawIm
 </dd>
 </dl>
 </section>
-<section id="id77">
-<h3>Notes<a class="headerlink" href="#id77" title="Link to this heading"></a></h3>
+<section id="id79">
+<h3>Notes<a class="headerlink" href="#id79" title="Link to this heading"></a></h3>
 <p>A point source Delta function is used to convert the given 
 SED to a profile suitable for convolution with the PSF.</p>
 </section>
@@ -3422,8 +3453,8 @@ v1: October 17, 2024 - Fastest version compared against numba, or astropy.</p>
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">check_sources_in_footprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector_wcs_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.check_sources_in_footprint" title="Link to this definition"></a></dt>
 <dd><p>Checks if given RA/Dec source(s) fall inside the unrotated mosaic footprint,
 automatically aligning the orientation angle with the first detector chip.</p>
-<section id="id78">
-<h3>Parameters:<a class="headerlink" href="#id78" title="Link to this heading"></a></h3>
+<section id="id80">
+<h3>Parameters:<a class="headerlink" href="#id80" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>detector_wcs_list<span class="classifier">list of astropy.wcs.WCS</span></dt><dd><p>The WCS objects for each detector chip. The first item ([0]) is used
 as the reference for the physical observation rotation angle.</p>
@@ -3438,8 +3469,8 @@ as the reference for the physical observation rotation angle.</p>
 </dd>
 </dl>
 </section>
-<section id="id79">
-<h3>Returns:<a class="headerlink" href="#id79" title="Link to this heading"></a></h3>
+<section id="id81">
+<h3>Returns:<a class="headerlink" href="#id81" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>inside<span class="classifier">bool or numpy.ndarray of bool</span></dt><dd><p>A boolean (or array of booleans) indicating if each source falls within the boundary.</p>
 </dd>
@@ -3456,8 +3487,8 @@ as the reference for the physical observation rotation angle.</p>
 <dt class="sig sig-object py" id="rosalia.utils.circular_hist">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">circular_hist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gaps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dodgerblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C0'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.circular_hist" title="Link to this definition"></a></dt>
 <dd><p>Produce a circular histogram of angles on ax.</p>
-<section id="id80">
-<h3>Parameters<a class="headerlink" href="#id80" title="Link to this heading"></a></h3>
+<section id="id82">
+<h3>Parameters<a class="headerlink" href="#id82" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>ax<span class="classifier">matplotlib.axes._subplots.PolarAxesSubplot</span></dt><dd><p>axis instance created with subplot_kw=dict(projection=’polar’).</p>
 </dd>
@@ -3476,8 +3507,8 @@ forced to partition the entire [-pi, pi] range. The default is True.</p>
 </dd>
 </dl>
 </section>
-<section id="id81">
-<h3>Returns<a class="headerlink" href="#id81" title="Link to this heading"></a></h3>
+<section id="id83">
+<h3>Returns<a class="headerlink" href="#id83" title="Link to this heading"></a></h3>
 <dl>
 <dt>n<span class="classifier">array or list of arrays</span></dt><dd><p>The number of values in each bin.</p>
 </dd>
@@ -3534,8 +3565,8 @@ or list of such containers if there are multiple input datasets.</p>
 <dt class="sig sig-object py" id="rosalia.utils.distance_to_galactic_plane">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">distance_to_galactic_plane</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.distance_to_galactic_plane" title="Link to this definition"></a></dt>
 <dd><p>Calculate the angular distance from a sky position to the galactic plane.</p>
-<section id="id82">
-<h3>Parameters:<a class="headerlink" href="#id82" title="Link to this heading"></a></h3>
+<section id="id84">
+<h3>Parameters:<a class="headerlink" href="#id84" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>ra<span class="classifier">float</span></dt><dd><p>Right Ascension</p>
 </dd>
@@ -3547,8 +3578,8 @@ or list of such containers if there are multiple input datasets.</p>
 </dd>
 </dl>
 </section>
-<section id="id83">
-<h3>Returns:<a class="headerlink" href="#id83" title="Link to this heading"></a></h3>
+<section id="id85">
+<h3>Returns:<a class="headerlink" href="#id85" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>distance<span class="classifier">float</span></dt><dd><p>Angular distance to the galactic plane in degrees</p>
 </dd>
@@ -3564,8 +3595,8 @@ or list of such containers if there are multiple input datasets.</p>
 <dt class="sig sig-object py" id="rosalia.utils.distribute_indices_numpy">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">distribute_indices_numpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nums</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.distribute_indices_numpy" title="Link to this definition"></a></dt>
 <dd><p>Distribute indices of an array into N roughly equal parts in a balanced manner.</p>
-<section id="id84">
-<h3>Parameters<a class="headerlink" href="#id84" title="Link to this heading"></a></h3>
+<section id="id86">
+<h3>Parameters<a class="headerlink" href="#id86" title="Link to this heading"></a></h3>
 <blockquote>
 <div><dl class="simple">
 <dt>nums: array-like</dt><dd><p>Array of numbers to distribute.</p>
@@ -3575,8 +3606,8 @@ or list of such containers if there are multiple input datasets.</p>
 </dl>
 </div></blockquote>
 </section>
-<section id="id85">
-<h3>Returns<a class="headerlink" href="#id85" title="Link to this heading"></a></h3>
+<section id="id87">
+<h3>Returns<a class="headerlink" href="#id87" title="Link to this heading"></a></h3>
 <blockquote>
 <div><dl class="simple">
 <dt>list of lists</dt><dd><p>Each sublist contains the indices of <cite>nums</cite> assigned to that part.</p>
@@ -3639,8 +3670,8 @@ or list of such containers if there are multiple input datasets.</p>
 <dt class="sig sig-object py" id="rosalia.utils.find_closest_detector">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">find_closest_detector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector_wcs_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.find_closest_detector" title="Link to this definition"></a></dt>
 <dd><p>Finds the closest detector for target sources using vectorized math.</p>
-<section id="id86">
-<h3>Parameters:<a class="headerlink" href="#id86" title="Link to this heading"></a></h3>
+<section id="id88">
+<h3>Parameters:<a class="headerlink" href="#id88" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>ra<span class="classifier">float or numpy.ndarray</span></dt><dd><p>RA coordinate(s) in degrees.</p>
 </dd>
@@ -3648,8 +3679,8 @@ or list of such containers if there are multiple input datasets.</p>
 </dd>
 </dl>
 </section>
-<section id="id87">
-<h3>Returns:<a class="headerlink" href="#id87" title="Link to this heading"></a></h3>
+<section id="id89">
+<h3>Returns:<a class="headerlink" href="#id89" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>closest_indices<span class="classifier">numpy.ndarray or int</span></dt><dd><p>The index (or array of indices) of the closest WCS in <cite>wcs_list</cite>.
 Returns a scalar integer if single floats were passed.</p>
@@ -3694,15 +3725,15 @@ Returns a scalar integer if single floats were passed.</p>
 <dt class="sig sig-object py" id="rosalia.utils.fix_custom_catalog">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">fix_custom_catalog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">catalog</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.fix_custom_catalog" title="Link to this definition"></a></dt>
 <dd><p>Fix a custom catalog by adding a dummy entry if it contains only one row.</p>
-<section id="id88">
-<h3>PARAMETERS<a class="headerlink" href="#id88" title="Link to this heading"></a></h3>
+<section id="id90">
+<h3>PARAMETERS<a class="headerlink" href="#id90" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>catalog<span class="classifier">dict or pandas.DataFrame</span></dt><dd><p>Custom catalog to be fixed.</p>
 </dd>
 </dl>
 </section>
-<section id="id89">
-<h3>RETURNS<a class="headerlink" href="#id89" title="Link to this heading"></a></h3>
+<section id="id91">
+<h3>RETURNS<a class="headerlink" href="#id91" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>pandas.DataFrame</dt><dd><p>Fixed catalog with a dummy entry if it originally contained only one row.</p>
 </dd>
@@ -3776,8 +3807,8 @@ Returns a scalar integer if single floats were passed.</p>
 <dt class="sig sig-object py" id="rosalia.utils.get_ra_dec_arrays">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">get_ra_dec_arrays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fits_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.get_ra_dec_arrays" title="Link to this definition"></a></dt>
 <dd><p>Analyze a FITS file with WCS and return RA and Dec arrays for each pixel.</p>
-<section id="id90">
-<h3>Parameters:<a class="headerlink" href="#id90" title="Link to this heading"></a></h3>
+<section id="id92">
+<h3>Parameters:<a class="headerlink" href="#id92" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>fits_file<span class="classifier">str</span></dt><dd><p>Path to the FITS file</p>
 </dd>
@@ -3785,8 +3816,8 @@ Returns a scalar integer if single floats were passed.</p>
 </dd>
 </dl>
 </section>
-<section id="id91">
-<h3>Returns:<a class="headerlink" href="#id91" title="Link to this heading"></a></h3>
+<section id="id93">
+<h3>Returns:<a class="headerlink" href="#id93" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>ra_array<span class="classifier">numpy.ndarray</span></dt><dd><p>2D array containing Right Ascension (in degrees) for each pixel</p>
 </dd>
@@ -3894,8 +3925,8 @@ using scipy.interpolate.RBFInterpolator (supports extrapolation).</p>
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">measure_maglim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu_sky</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">telescope</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exptime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.measure_maglim" title="Link to this definition"></a></dt>
 <dd><p>Measure the limiting magnitude of an image given the sky background level, the instrument, 
 filter, telescope and exposure time.</p>
-<section id="id92">
-<h3>Parameters<a class="headerlink" href="#id92" title="Link to this heading"></a></h3>
+<section id="id94">
+<h3>Parameters<a class="headerlink" href="#id94" title="Link to this heading"></a></h3>
 <blockquote>
 <div><dl class="simple">
 <dt>mu_sky<span class="classifier">float</span></dt><dd><p>Sky background level in AB magnitudes per square arcsecond.</p>
@@ -3917,8 +3948,8 @@ filter, telescope and exposure time.</p>
 </dl>
 </div></blockquote>
 </section>
-<section id="id93">
-<h3>Returns<a class="headerlink" href="#id93" title="Link to this heading"></a></h3>
+<section id="id95">
+<h3>Returns<a class="headerlink" href="#id95" title="Link to this heading"></a></h3>
 <blockquote>
 <div><dl class="simple">
 <dt>mu_lim<span class="classifier">float</span></dt><dd><p>Limiting surface brightness in AB magnitudes per square arcsecond for the 
@@ -3965,11 +3996,11 @@ v1: October 17, 2024</p>
 <dt class="sig sig-object py" id="rosalia.utils.run_swarp">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">run_swarp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coveredfrac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">celestial_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'NATIVE'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.run_swarp" title="Link to this definition"></a></dt>
 <dd><p>run_swarp:
-This program runs SWARP on the input pattern of files, and generates a mosaic with the output name specified in outname. The pattern can be a string with the name of the file, a list of files, or a pattern with <a href="#id94"><span class="problematic" id="id95">*</span></a>. The output mosaic will be saved as outname, and if scale is different from 1, a scaled version of the mosaic will be saved as outname with the suffix “_scaled.fits”.</p>
+This program runs SWARP on the input pattern of files, and generates a mosaic with the output name specified in outname. The pattern can be a string with the name of the file, a list of files, or a pattern with <a href="#id96"><span class="problematic" id="id97">*</span></a>. The output mosaic will be saved as outname, and if scale is different from 1, a scaled version of the mosaic will be saved as outname with the suffix “_scaled.fits”.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pattern</strong> (<em>str</em><em>, </em><em>list</em>) – Pattern of files to be mosaicked. It can be a string with the name of the file, a list of files, or a pattern with <a href="#id96"><span class="problematic" id="id97">*</span></a>.</p></li>
+<li><p><strong>pattern</strong> (<em>str</em><em>, </em><em>list</em>) – Pattern of files to be mosaicked. It can be a string with the name of the file, a list of files, or a pattern with <a href="#id98"><span class="problematic" id="id99">*</span></a>.</p></li>
 <li><p><strong>outname</strong> (<em>str</em>) – Name of the output mosaic file. It should end with .fits</p></li>
 <li><p><strong>scale</strong> (<em>float</em>) – Scale factor for the output mosaic. If scale is different from 1, a scaled version of the mosaic will be saved as outname with the suffix “_scaled.fits”. The scale factor is applied to the pixel scale of the mosaic, so that the output mosaic will have a pixel scale that is scale times the original pixel scale. For example, if scale=0.1, the output mosaic will have a pixel scale that is 10 times the original pixel scale, and the output mosaic will be 10 times smaller in size than the original mosaic. The default value is 1 (no scaling).</p></li>
 <li><p><strong>coveredfrac</strong> (<em>float</em>) – Fraction of the mosaic that must be covered by input images. The default value is 1 (all pixels must be covered).</p></li>

@@ -1,4 +1,4 @@
-rosalia.gnu
+﻿rosalia.gnu
 ===========
 
 .. automodule:: rosalia.gnu
@@ -10,6 +10,7 @@ rosalia.gnu
    
       astmkcatalog
       correct_sky
+      detect_sources
       make_gnuastro_segmentation_map
       make_saturation_mask
       make_wcs_clean_extension

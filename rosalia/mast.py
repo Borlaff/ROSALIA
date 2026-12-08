@@ -172,8 +172,6 @@ class query():
     ################
     def download_roman_mast(products, row=0):
         missions = MastMissions(mission='roman')
-        token = os.getenv("MAST_API_TOKEN")    
-        missions.login(token=token)
         af = missions.download_products(products[row])
         dm = rdm.open(af["Local Path"][0])
         return(dm)
@@ -231,14 +229,14 @@ class query():
         missions = MastMissions(mission='roman')
 
         # Login to search and retrieve Roman data
-        if MAST_API_TOKEN is not None:
-            token = MAST_API_TOKEN
-        else:
-            token = os.getenv("MAST_API_TOKEN")    
-        missions.login(token=token)
+        #if MAST_API_TOKEN is not None:
+        #    token = MAST_API_TOKEN
+        #else:
+        #    token = os.getenv("MAST_API_TOKEN")    
+        # missions.login(token=token)
                     
-        print(f'Mission: {missions.mission}')
-        print(f'Service: {missions.service}')
+        #print(f'Mission: {missions.mission}')
+        #print(f'Service: {missions.service}')
 
         #---------- Connection established ----------------# 
 
@@ -295,8 +293,8 @@ class query():
             # Battle fix: target_ra and target_dec are the mean of the target_ra and target_decs. 
             # This is wrong, but they will fix it in the next MAST iteration. 
             for i in range(len(products)):
-                products[i]["target_ra"] = np.mean(products[i]["target_ra"])    
-                products[i]["target_dec"] = np.mean(products[i]["target_dec"])
+                products[i]["target_ra"] = np.mean(products[i]["ra"])    
+                products[i]["target_dec"] = np.mean(products[i]["dec"])
 
             if find_ssos: products = mast_products_find_distance_to_ssos(products)
         # 

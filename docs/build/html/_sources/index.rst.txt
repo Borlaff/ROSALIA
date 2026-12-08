@@ -40,6 +40,7 @@ Contents
     :maxdepth: 2
 
     mission
+    quickstart
     installation
     measuringstray
     zodiacal

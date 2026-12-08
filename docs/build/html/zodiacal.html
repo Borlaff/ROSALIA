@@ -45,6 +45,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="mission.html">What is ROSALIA?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="measuringstray.html">Stray Light</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Zodiacal Light</a><ul>
@@ -116,26 +117,26 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rosalia</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">astropy.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">Time</span>
 
-<span class="n">target</span> <span class="o">=</span> <span class="s2">&quot;Pleiades&quot;</span>
-<span class="n">tgt</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="s2">&quot;03h46m38.0s&quot;</span><span class="p">,</span><span class="s2">&quot;+24d10m41s&quot;</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="s2">"Pleiades"</span>
+<span class="n">tgt</span> <span class="o">=</span> <span class="n">SkyCoord</span><span class="p">(</span><span class="s2">"03h46m38.0s"</span><span class="p">,</span><span class="s2">"+24d10m41s"</span><span class="p">)</span>
 <span class="n">ra</span> <span class="o">=</span>  <span class="n">tgt</span><span class="o">.</span><span class="n">ra</span><span class="o">.</span><span class="n">value</span>  <span class="c1"># Right ascension, in degrees.</span>
 <span class="n">dec</span> <span class="o">=</span> <span class="n">tgt</span><span class="o">.</span><span class="n">dec</span><span class="o">.</span><span class="n">value</span> <span class="c1"># Declination, in degrees.</span>
 <span class="n">PA</span> <span class="o">=</span> <span class="mi">9</span> <span class="c1"># Position angle, in degrees.</span>
-<span class="n">date</span> <span class="o">=</span> <span class="n">Time</span><span class="p">(</span><span class="s2">&quot;2027-02-01T00:00:00&quot;</span><span class="p">)</span> <span class="c1"># Date of the observation, in Astropy Time YYYY-MM-DDTHH:MM:SS format.</span>
-<span class="n">bandpass</span> <span class="o">=</span> <span class="s2">&quot;F129&quot;</span>
+<span class="n">date</span> <span class="o">=</span> <span class="n">Time</span><span class="p">(</span><span class="s2">"2027-02-01T00:00:00"</span><span class="p">)</span> <span class="c1"># Date of the observation, in Astropy Time YYYY-MM-DDTHH:MM:SS format.</span>
+<span class="n">bandpass</span> <span class="o">=</span> <span class="s2">"F129"</span>
 <span class="n">exptime</span> <span class="o">=</span> <span class="mi">600</span> <span class="c1"># Exposure time, in seconds.</span>
 
 <span class="n">observer</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;TELESCOP&quot;</span><span class="p">:</span> <span class="s2">&quot;Roman/WFI&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;pointing&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">],</span>
-    <span class="s2">&quot;FILTER&quot;</span><span class="p">:</span> <span class="n">bandpass</span><span class="p">,</span>
-    <span class="s2">&quot;PA_Y&quot;</span><span class="p">:</span> <span class="n">PA</span><span class="p">,</span>
-    <span class="s2">&quot;EXPSTART&quot;</span><span class="p">:</span> <span class="n">date</span><span class="o">.</span><span class="n">mjd</span><span class="p">,</span>
-    <span class="s2">&quot;EXPTIME&quot;</span><span class="p">:</span> <span class="n">exptime</span><span class="p">,</span>
+    <span class="s2">"TELESCOP"</span><span class="p">:</span> <span class="s2">"Roman/WFI"</span><span class="p">,</span>
+    <span class="s2">"pointing"</span><span class="p">:</span> <span class="p">[</span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span><span class="p">],</span>
+    <span class="s2">"FILTER"</span><span class="p">:</span> <span class="n">bandpass</span><span class="p">,</span>
+    <span class="s2">"PA_Y"</span><span class="p">:</span> <span class="n">PA</span><span class="p">,</span>
+    <span class="s2">"EXPSTART"</span><span class="p">:</span> <span class="n">date</span><span class="o">.</span><span class="n">mjd</span><span class="p">,</span>
+    <span class="s2">"EXPTIME"</span><span class="p">:</span> <span class="n">exptime</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">custom_roman_exposure</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">exposure</span><span class="p">(</span><span class="n">observer</span><span class="o">=</span><span class="n">observer</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
-<span class="n">zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">&quot;stsci&quot;</span><span class="p">)</span>
+<span class="n">zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">"stsci"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This computes the Zodiacal background model and writes FITS products in the working directory or next to the input product.</p>
@@ -147,21 +148,21 @@
 <p>The tutorial covers all three supported options for the Zodiacal background model.</p>
 <section id="stsci-model">
 <h3>STScI model<a class="headerlink" href="#stsci-model" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">&quot;stsci&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">"stsci"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This uses the STScI background model for Roman/WFI and is the direct workflow shown in the tutorial. This is the default option if an uknown string is entered for zodi_mode.</p>
 </section>
 <section id="zodipy-model">
 <h3>Zodipy model<a class="headerlink" href="#zodipy-model" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zodipy_zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">&quot;zodipy&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zodipy_zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">"zodipy"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This is the fastest option in the tutorial and is based on the COSMOGLOBE/Zodipy package. This uses the extrapolate option and the ‘dirbe’ model, the only configuration that works at Roman’s wavelength coverage.</p>
 </section>
 <section id="irsa-model">
 <h3>IRSA model<a class="headerlink" href="#irsa-model" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">irsa_zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">&quot;irsa&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">irsa_zodi_out</span> <span class="o">=</span> <span class="n">custom_roman_exposure</span><span class="o">.</span><span class="n">zodiacal</span><span class="p">(</span><span class="n">zodi_mode</span><span class="o">=</span><span class="s2">"irsa"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This uses the IRSA/IPAC Zodiacal light model and is typically the slowest option, but it can be useful for comparisons with external reference models.</p>
@@ -170,8 +171,8 @@
 <section id="method-behavior">
 <h2>Method behavior<a class="headerlink" href="#method-behavior" title="Link to this heading"></a></h2>
 <p>The method is implemented in <code class="docutils literal notranslate"><span class="pre">rosalia.core.exposure</span></code> as:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">zodiacal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zodi_mode</span><span class="o">=</span><span class="s2">&quot;zodipy&quot;</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-             <span class="n">output_units</span><span class="o">=</span><span class="s2">&quot;e/s&quot;</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">grid_method</span><span class="o">=</span><span class="s2">&quot;random&quot;</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">zodiacal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zodi_mode</span><span class="o">=</span><span class="s2">"zodipy"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">output_units</span><span class="o">=</span><span class="s2">"e/s"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">grid_method</span><span class="o">=</span><span class="s2">"random"</span><span class="p">):</span>
 </pre></div>
 </div>
 <p>The main arguments are:</p>
@@ -200,8 +201,8 @@
 <p>If another unit is entered, it generates a plot in MJy/sr instead.</p>
 <p>The method returns a dictionary of the form:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">&quot;zodi_list&quot;</span><span class="p">:</span> <span class="n">zodiacal_background_list</span><span class="p">,</span>
-    <span class="s2">&quot;output_name&quot;</span><span class="p">:</span> <span class="n">output_name</span><span class="p">,</span>
+    <span class="s2">"zodi_list"</span><span class="p">:</span> <span class="n">zodiacal_background_list</span><span class="p">,</span>
+    <span class="s2">"output_name"</span><span class="p">:</span> <span class="n">output_name</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>

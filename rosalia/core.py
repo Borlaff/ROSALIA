@@ -10,6 +10,7 @@ import ephessos as ep
 from datetime import datetime
 import matplotlib.pyplot as plt
 import astropy.units as u
+from astropy.io import fits
 from astropy.time import Time
 from astropy.coordinates import SkyCoord
 from astropy import constants as const
@@ -233,8 +234,9 @@ class exposure():
                     self.ZODIBKG = np.array(stsci_zody_wrapper(ra=self.RA_SCA, dec=self.DEC_SCA, expstart=self.EXPSTART, filter_identity=self.FILTER_IDENTITY))/np.array(self.conversion_megajanskys) # In DN/s
 
                     THERMAL = np.zeros(len(self.SCA))
-                    for SCA in self.SCA:
-                        THERMAL[SCA-1] = get_thermal_background(bandpass=self.FILTER_IDENTITY["wavelength"], SCA=SCA, average=True)/Roman.gain_wfi[SCA-1] # In DN/s
+                    for i in range(len(self.SCA)):
+                        SCA = self.SCA[i]
+                        THERMAL[i] = get_thermal_background(bandpass=self.FILTER_IDENTITY["wavelength"], SCA=SCA, average=True)/Roman.gain_wfi[SCA-1] # In DN/s
                     self.THERMAL = THERMAL # In DN/s 
 
                 if self.TELESCOP.lower() == "hst":
@@ -597,10 +599,26 @@ class exposure():
         print(output)
 
 
-    def save_lvl2(self, outname, data_list=None, wcs_list=None, keywords=None, extname=None, overwrite=True):
+    def save_lvl2(self, outname=None, data_list=None, wcs_list=None, keywords=None, extname=None, overwrite=True, memmap=False):
+        """
+        save_lvl2 saves the data and WCS information into a FITS file with appropriate headers.
+        inputs:
+        - outname: str. Name of the output FITS file.
+        - data_list: list of numpy arrays. Each array corresponds to the data for a specific detector or extension. If None, defaults to self.DATA.
+        - wcs_list: list of astropy.wcs.WCS objects. Each WCS corresponds to the data in data_list. If None, defaults to self.ASTROPYWCS.
+        - keywords: dict. Dictionary of FITS header keywords to include in the output file.
+        - extname: str. Name of the FITS extension. If None, defaults to "SCI".
+        - overwrite: bool. If True, overwrite existing files. Default is True.
+        - memmap: bool. If True, create a memory-mapped FITS file to save writing down to the disk. This is useful for large files. Default is False.
+
+        outputs:
+        - If memmap is True, returns an astropy.io.fits.HDUList object
+        - If memmap is False, saves the FITS file to disk and returns the output filename.
+        """
         if data_list is None: data_list = self.DATA
         if wcs_list is None: wcs_list = self.ASTROPYWCS
         if keywords is None: keywords = self.fits_keywords
+        if outname is None: memmap = True # If the user did not specify an output filename, we will return a memory-mapped FITS file instead of saving to disk.
 
         headers_output = []
         for i in range(len(wcs_list)):
@@ -628,6 +646,15 @@ class exposure():
             header["INSTRUME"] = self.INSTRUME
 
             headers_output.append(header)
+
+        if memmap: # If memmap is True, create a memory-mapped FITS file to save writing down to the disk. This is useful for large files.
+            hdu1 = fits.PrimaryHDU()
+            ext_list = [hdu1]
+            for i in range(len(data_list)):
+                ext_list.append(fits.ImageHDU(data = data_list[i], header = headers_output[i]))
+
+            new_hdul = fits.HDUList(ext_list)
+            return(new_hdul)
 
         save_fits(array=data_list, 
                     name=outname, 

@@ -60,7 +60,7 @@ def make_mosaic(flc_list, exts, optimal_wcs=None, output="test.fits", resolution
 
 
 
-def find_mosaic_wcs(input_data, resolution=None, auto_rotate=False):
+def find_mosaic_wcs(input_data, resolution=None, auto_rotate=False, verbose=False):
     # This is a wrapper for from reproject.mosaicking import reproject_and_coadd, find_optimal_celestial_wcs
     # If input_data is a list(zip(data, astropywcs)) them proceed with normal eproject.mosaicking.find_optimal_celestial_wcs
     # If input_data is a list(str, np.int) then it is a list of files and extensions. Then you have to go and retrieve the 
@@ -78,13 +78,13 @@ def find_mosaic_wcs(input_data, resolution=None, auto_rotate=False):
 
 
     if isinstance(input_data[0][0], (np.ndarray,)) and isinstance(input_data[0][1], (BaseHighLevelWCS,)):
-        print("DATA / WCS mode")
+        if verbose: print("DATA / WCS mode")
         optimal_wcs = find_optimal_celestial_wcs(input_data=input_data, 
                                                  resolution=resolution, auto_rotate=auto_rotate)
         return(optimal_wcs)
 
     if isinstance(input_data[0][0], (str,)) and isinstance(input_data[0][1], (np.int32, np.int16, np.int8, int)):
-        print("FITS / EXT mode") 
+        if verbose: print("FITS / EXT mode") 
         # Gather the data and astropywcs
         data_list = []
         astropywcs_list = []
