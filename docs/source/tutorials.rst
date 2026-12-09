@@ -52,33 +52,6 @@ A more complicated case is the need to observe a target with a custom offset. Fo
 ``rs.telescopes.Roman.find_wfi_center_for_offset_target`` will return the new coordinates of the center of the focal plane (ra_wficen, dec_wficen), the position angle of the WFI focal plane (PA_WFI_offset), the V3 position angle (V3PA_offset), and the V3 position angle for the non-offset pointing (V3PA_origin).
 
 
-
-Transforming ASDF to FITS
------------------------------
-`ASDF <https://asdf.readthedocs.io/en/latest/>`_ is the successor of `FITS <https://www.stsci.edu/hst/wfpc2/Wfpc2_dhb/intro_ch23.html>`_ format and has been adopted since JWST. While GUI visualizers like SAO DS9 are not yet compatible with ASDF (`see JWST Users Committee note <https://www.stsci.edu/files/live/sites/www/files/home/jwst/science-planning/user-committees/jwst-users-committee/_documents/jstuc-0919-data-analysis-tool-ferguson.pdf>`_), ROSALIA provides an easy way to extract useful information from ASDF files through ``exposure-inspector``:
-
-.. code-block:: python
-
-    import rosalia as rs 
-    exposure_identity = rs.utils.exposure_inspector(input_name="your_exposure.asdf")
-
-``rs.utils.exposure_inspector`` returns a series of fields containing basic information from the ASDF tree, including the name of the telescope, instrument, detector, pointing information (RA/Dec), WCS of the header(s). For Roman and Hubble Space Telescope exposures, ROSALIA will automatically find the filter transmission curve in `SVO server <https://svo2.cab.inta-csic.es/svo/theory/fps/>` and include it in the output. 
-
-If the input FITS files correspond to multiple SCI exposures (e.g., one per SCA), the output will be a list of arrays, one per exposure. For Roman/WFI, one ASDF file per SCA (detector) will be generated. To combine the information from multiple ASDF files, we can use a pattern. For example, if we have 18 ASDF files named ``your_exposure_SCA01.asdf``, ``your_exposure_SCA02.asdf``, ..., ``your_exposure_SCA18.asdf``, we can use the following command to extract the information from all 18 files at once:
-
-.. code-block:: python
-    exposure_identity = rs.utils.exposure_inspector(input_name="your_exposure_SCA*.asdf")
-
-The output will be a single FITS file containing the combined information from all 18 ASDF files, which can be easily visualized in SAODS9 or any other FITS viewer. The name of the output FITS file will be the same as the input pattern, but with the ``*`` replaced by ``_`` and the extension changed to ``.fits``. For example, the output file for the previous command will be named ``your_exposure_SCA_.fits``.
-
-exposure-inspector can be used in the terminal as well, by providing the name of the ASDF file as an argument. For example:
-
-.. code-block:: sh
-   exposure-inspector RST_WFI_ROSALIA_test_Orion_Belt_SCAWFI01.asdf
-
-Producing the same resutls as the previous Python command, but in the terminal.
-
-
 Generating some mock Roman / WFI observations
 ---------------------------------------------
 
@@ -119,8 +92,6 @@ Generating some mock Roman / WFI observations
       -rw-r--r--   1 user  staff   391M Nov 27 09:04 RST_WFI_ROSALIA_test_Orion_Belt_SCAWFI18.asdf
 
    These 18 files represent a single Roman/WFI level 2 (calibrated, non-combined) exposure.
-
-
 
 
 

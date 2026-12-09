@@ -126,13 +126,6 @@ rosalia.sky module
    :show-inheritance:
    :undoc-members:
 
-rosalia.skysurf module
-----------------------
-
-.. automodule:: rosalia.skysurf
-   :members:
-   :show-inheritance:
-   :undoc-members:
 
 rosalia.sso module
 ------------------

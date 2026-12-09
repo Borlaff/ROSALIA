@@ -38,7 +38,7 @@ The notebook tutorial ``notebooks/tutorials/R3_Rosalia_psf_example.ipynb`` demon
     }
 
     prefix = "alphacen"
-    custom_roman_exposure = rs.core.exposure(observer=observer, prefix=prefix)
+    custom_roman_exposure = rs.exposure(observer=observer, prefix=prefix)
     psf_out = custom_roman_exposure.psf()
 
 This produces a PSF model for the exposure. The returned object is a tuple of the form:
@@ -66,7 +66,7 @@ This is the pattern shown in the tutorial notebook, and it is useful for validat
 Method behaviour
 ----------------
 
-The ``rosalia.core.exposure.psf()`` method is defined as:
+The ``rosalia.exposure.psf()`` method is defined as:
 
 .. code-block:: python
 

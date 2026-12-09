@@ -56,7 +56,7 @@ The simplest way to estimate stray light is to define a mock Roman/WFI observati
     }
 
     prefix = "Pleiades"
-    custom_roman_exposure = rs.core.exposure(observer=observer, prefix=prefix)
+    custom_roman_exposure = rs.exposure(observer=observer, prefix=prefix)
     straylight_out = custom_roman_exposure.straylight()
 
 This workflow creates a custom observation object and computes the expected stray-light model for that exposure. The method stores output products such as summary plots and a FITS image containing the modeled background.
@@ -113,7 +113,7 @@ The notebook also includes a second example based on a real Roman observation fi
     }
 
     prefix = "Pleiades"
-    custom_roman_exposure = rs.core.exposure(observer=observer, prefix=prefix)
+    custom_roman_exposure = rs.exposure(observer=observer, prefix=prefix)
     straylight_out = custom_roman_exposure.straylight()
 
 The resulting output includes a modeled stray-light image and auxiliary summary plots generated during the workflow.
