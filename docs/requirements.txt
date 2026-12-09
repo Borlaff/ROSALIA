@@ -39,3 +39,4 @@ zodipy
 dotenv
 roman_datamodels
 pixel-clarity
+xmltodict
