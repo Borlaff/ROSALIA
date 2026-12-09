@@ -3,12 +3,11 @@ sphinx-rtd-theme
 sphinx-design
 sphinx-tabs
 astropy
-astroquery
 Bottleneck
 drizzlepac
 matplotlib
 miniutils
-numpy
+numpy=>2.0.0
 pandas
 scipy
 tqdm
@@ -24,8 +23,19 @@ skyfield
 pytest
 ipython
 pysiaf
+ephem
+pysolar
+numexpr
+reproject
+romanisim @ git+https://github.com/spacetelescope/romanisim.git@main
+astroquery @ git+https://github.com/snbianco/astroquery.git@mast-beta-release 
+scipy>=1.18.0
 pyarrow
 ephessos
-romanisim
 crds
+twine
+s3fs
+zodipy
+dotenv
 roman_datamodels
+pixel-clarity
