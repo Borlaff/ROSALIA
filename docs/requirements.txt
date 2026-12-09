@@ -26,5 +26,6 @@ ipython
 pysiaf
 pyarrow
 ephessos
+romanisim
 crds
 roman_datamodels
