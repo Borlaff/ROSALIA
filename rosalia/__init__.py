@@ -75,7 +75,7 @@ if os.environ.get("ROSALIACACHE") is None:
     print("Stray-light models require NDI files to be downloaded and stored in the ROSALIACACHE directory.")
     print("Visit the rosalia.readthedocs.io for more information.")
 
-    _ = ensure_directory(Path.home() / Path("rosalia_cache")) # Ensure the cache directory exists
+    _ = ensure_directory(Path(os.getcwd()) / Path("rosalia_cache")) # Ensure the cache directory exists
 
 else:
     _ = ensure_directory(os.environ.get("ROSALIACACHE")) # Ensure the cache directory exists
