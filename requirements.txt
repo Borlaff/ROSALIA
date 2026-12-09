@@ -7,7 +7,7 @@ Bottleneck
 drizzlepac
 matplotlib
 miniutils
-numpy
+numpy=>2.0.0
 pandas
 scipy
 tqdm
@@ -27,9 +27,9 @@ ephem
 pysolar
 numexpr
 reproject
-romanisim
-astroquery
-scipy
+romanisim @ git+https://github.com/spacetelescope/romanisim.git@main
+astroquery @ git+https://github.com/snbianco/astroquery.git@mast-beta-release 
+scipy>=1.18.0
 pyarrow
 ephessos
 crds
@@ -37,5 +37,5 @@ twine
 s3fs
 zodipy
 dotenv
-roman_datamodels
+roman_datamodels @ git+https://github.com/spacetelescope/roman_datamodels
 pixel-clarity
