@@ -1923,13 +1923,14 @@ def ensure_directory(default_path=None) -> Path:
     print(f"Directory not found: '{target_path}'")
     
     # Prompt the user for a custom path or accept default
-    user_input = input(
-        f"Enter the path where you want to create the directory (press Enter to use '{default_path}'): "
-    ).strip()
+    #user_input = input(
+    #    f"Enter the path where you want to create the directory (press Enter to use '{default_path}'): "
+    #).strip()
 
     # Use user-provided path if entered, otherwise fallback to default
-    if user_input:
-        target_path = Path(user_input)
+    #if user_input:
+    #    target_path = Path(user_input)
+    target_path = default_path
 
 
     try:
