@@ -35,7 +35,7 @@ We can then use the `rs.mast.query.roman_query` function to search for Roman Spa
                                             radius=0.25*u.deg,
                                             file_suffix="_cal")     
 
-The result from `rs.mast.query.roman_query` is a list of astropy.table.Table objects. Tables contain information about all the detectors in a single Roman Space Telescope exposure. Each element of the list corresponds to all the detector readouts in each exposure. Each row of the table represents a different detector within that exposure. ROSALIA's rs.exposure class allows to access the data in each *exposure*. To access the data, just call the rs.exposure class with the table and the index of the exposure you want to access. For example, to access the first exposure in the list, we can do:
+The result from ``rs.mast.query.roman_query`` is a list of astropy.table.Table objects. Tables contain information about all the detectors in a single Roman Space Telescope exposure. Each element of the list corresponds to all the detector readouts in each exposure. Each row of the table represents a different detector within that exposure. ROSALIA's rs.exposure class allows to access the data in each *exposure*. To access the data, just call the rs.exposure class with the table and the index of the exposure you want to access. For example, to access the first exposure in the list, we can do:
 
 
 .. note::
@@ -53,7 +53,7 @@ The result from `rs.mast.query.roman_query` is a list of astropy.table.Table obj
        Visit the `MAST Archive <https://mast.stsci.edu/search/ui/#/roman_wfi>`_ for more information on how to query the MAST archive for Roman Space Telescope images.
 
 
-The result of a Roman Query performed with ROSALIA will be a list of Astropy tables. Each element of the list corresponds to one exposure. Each exposure contains several detectors, which are contained inside each row of the table.  Once that we have performed the query, we can access the data in each exposure using the rosalia.exposure class. By doing `rs.exposure(products[0])`, we are accessing the arrays from the first exposure in the list:
+The result of a Roman Query performed with ROSALIA will be a list of Astropy tables. Each element of the list corresponds to one exposure. Each exposure contains several detectors, which are contained inside each row of the table.  Once that we have performed the query, we can access the data in each exposure using the rosalia.exposure class. By doing ``rs.exposure(products[0])``, we are accessing the arrays from the first exposure in the list:
 
 .. code-block:: python
 
@@ -61,7 +61,7 @@ The result of a Roman Query performed with ROSALIA will be a list of Astropy tab
 
 *ROSALIA* operates exposure by exposure. You can loop any process for all exposures that you need. 
 
-The Python object `rosalia.exposure` contains all the information needed by the *ROSALIA* pippeline to process the data. For example, the `exposure.data` attribute contains the data for each detector in the exposure. `exposure.ASTROPYWCS` contains the `astropy.wcs.WCS` object for each detector in the exposure. Methods like `exposure.straylight` and `exposure.zodiacal` calculate the stray-light and Zodiacal light background layers respectively.  For now, we will only visualize the data using Pixel Clarity. To do that, we can use the `exposure.save_lvl2` method to save the data to a memory-mapped HDU file. This is useful for large files, as it allows you to work with the data without loading the entire file into memory. 
+The Python object ``rosalia.exposure`` contains all the information needed by the *ROSALIA* pippeline to process the data. For example, the ``exposure.data`` attribute contains the data for each detector in the exposure. ``exposure.ASTROPYWCS`` contains the ``astropy.wcs.WCS`` object for each detector in the exposure. Methods like ``exposure.straylight`` and ``exposure.zodiacal`` calculate the stray-light and Zodiacal light background layers respectively.  For now, we will only visualize the data using Pixel Clarity. To do that, we can use the ``exposure.save_lvl2`` method to save the data to a memory-mapped HDU file. This is useful for large files, as it allows you to work with the data without loading the entire file into memory. 
 
 .. code-block:: python
 
@@ -69,12 +69,15 @@ The Python object `rosalia.exposure` contains all the information needed by the 
     # This is useful for large files, as it allows you to work with the data without loading the entire file into memory.
     hdul = exposure.save_lvl2()
 
-Finally, we can visualize the data using Pixel Clarity. The `pc.show` function allows you to display the data with various options for colormap, scale, limits, and whether to match the sky background. In this example, we will use a logarithmic scale and a colormap of RdBu_r. We will also set the limits to 99.5% and turn off sky background matching:
+Finally, we can visualize the data using Pixel Clarity. The ``pc.show`` function allows you to display the data with various options for colormap, scale, limits, and whether to match the sky background. In this example, we will use a logarithmic scale and a colormap of RdBu_r. We will also set the limits to 99.5% and turn off sky background matching:
 
 .. code-block:: python
 
        # Display the data using Pixel Clarity. You can adjust the colormap, scale, limits, and whether to match the sky background.
        pc.show(hdul, cmap="RdBu_r", scale="log", limits="99.5", match_sky="off")
+
+       # Use this if you are outside a Jupyter notebook to keep the plot open. In a Jupyter notebook, the plot will be displayed automatically.
+       pc.popup(hdul, cmap="RdBu_r", scale="log", limits="99.5", match_sky="off")
 
 .. image:: ../../images/example_pixel_clarity.png
   :width: 700
