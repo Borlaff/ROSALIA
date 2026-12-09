@@ -27,3 +27,4 @@ pysiaf
 pyarrow
 ephessos
 crds
+roman_datamodels
