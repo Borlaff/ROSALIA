@@ -78,6 +78,25 @@ Then, extract the contents of the downloaded file and move the resulting folder 
 
    export ROSALIACACHE=/path/to/rosalia-cache
 
+MAST API Token
+---------------------
+To access Roman Space Telescope data you will need a MAST token. This extra step ensures that no malicious bots crawl through the archive saturating resources. Please visit `https://auth.mast.stsci.edu/token`. You will need a MyST account, and then generate a *New Authorization Token*. Once you have it, add it to your environment variables file.
+
+
+.. code-block:: sh
+
+   export MAST_API_TOKEN='9999999999999999999'
+
+
+Gaia Archive Token
+---------------------
+The ESA/Gaia archive has modified their timeouts for anonymous queries, which are now limited to 60 seconds. ROSALIA relies on Gaia / WISE / 2MASS catalog for the photometry of stars down to magnitude 15, and they can take 2-5 minutes. To launch those queries, users will be required to register at the `Gaia Archive <https://gea.esac.esa.int/archive/>`_ and add two additional environment variables to their systems, *GAIA_USER* and *GAIA_PASSWORD*, so `astroquery.gaia.Gaia.login` can run without timeouts or user input. Add the following variables to your environment file (.bashrc, .zshrc, or similar):
+
+.. code-block:: sh
+
+   export GAIA_USER='user'
+   export GAIA_PASSWORD='password'
+
 
 CRDS installation
 ---------------------

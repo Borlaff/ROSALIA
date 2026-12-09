@@ -1,4 +1,4 @@
-rosalia.utils
+﻿rosalia.utils
 =============
 
 .. automodule:: rosalia.utils
@@ -30,6 +30,7 @@ rosalia.utils
       divide_array_in_chunks
       download_file
       ds9tomask
+      ensure_directory
       erwinspacing
       execute_cmd
       find_SCA_EXTNAME

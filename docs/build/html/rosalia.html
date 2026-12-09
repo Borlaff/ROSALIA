@@ -464,6 +464,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.divide_array_in_chunks"><code class="docutils literal notranslate"><span class="pre">divide_array_in_chunks()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.download_file"><code class="docutils literal notranslate"><span class="pre">download_file()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.ds9tomask"><code class="docutils literal notranslate"><span class="pre">ds9tomask()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.ensure_directory"><code class="docutils literal notranslate"><span class="pre">ensure_directory()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.erwinspacing"><code class="docutils literal notranslate"><span class="pre">erwinspacing()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.execute_cmd"><code class="docutils literal notranslate"><span class="pre">execute_cmd()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rosalia.utils.find_SCA_EXTNAME"><code class="docutils literal notranslate"><span class="pre">find_SCA_EXTNAME()</span></code></a></li>
@@ -3645,6 +3646,18 @@ or list of such containers if there are multiple input datasets.</p>
 <dt class="sig sig-object py" id="rosalia.utils.ds9tomask">
 <span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">ds9tomask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rosalia.utils.ds9tomask" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rosalia.utils.ensure_directory">
+<span class="sig-prename descclassname"><span class="pre">rosalia.utils.</span></span><span class="sig-name descname"><span class="pre">ensure_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">default_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#rosalia.utils.ensure_directory" title="Link to this definition"></a></dt>
+<dd><p>Checks if a directory exists. If missing, prompts the user for a path to create it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>default_path: The default path to verify.</p>
+</dd>
+<dt>Returns:</dt><dd><p>Path: The validated and created directory path.</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rosalia.utils.erwinspacing">

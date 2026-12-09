@@ -52,7 +52,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#downloading-miniforge-for-macos">Downloading Miniforge for MacOS</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#installing-rosalia">Installing ROSALIA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installing-rosalia">Installing ROSALIA</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-the-rosaliacache">Setting up the ROSALIACACHE</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#mast-api-token">MAST API Token</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gaia-archive-token">Gaia Archive Token</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#crds-installation">CRDS installation</a></li>
 </ul>
 </li>
@@ -140,10 +145,28 @@
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>rosalia
 </pre></div>
 </div>
+<section id="setting-up-the-rosaliacache">
+<h3>Setting up the ROSALIACACHE<a class="headerlink" href="#setting-up-the-rosaliacache" title="Link to this heading"></a></h3>
 <p>ROSALIA needs a series of cache files to work. If they are not installed, most of the functions will work, but you won’t be able to estimate the surface brightness of the stray light, which is one of the main functionalities of ROSALIA. To install the cache files, download the following folder:</p>
-<p><a class="reference external" href="https://zenodo.org/records/20335392/files/rosalia-cache.tar.gz">ROSALIA Cache</a>,</p>
+<p><a class="reference external" href="https://zenodo.org/records/20335392/files/rosalia-cache.tar.gz">ROSALIA cache at Zenodo</a></p>
 <p>Then, extract the contents of the downloaded file and move the resulting folder to a location of your choice. Finally, set the environment variable <code class="docutils literal notranslate"><span class="pre">ROSALIACACHE</span></code> to point to the location of the extracted folder. For example, if you extracted the folder to <code class="docutils literal notranslate"><span class="pre">/path/to/rosalia-cache</span></code>, you can set the environment variable as follows:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROSALIACACHE</span><span class="o">=</span>/path/to/rosalia-cache
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mast-api-token">
+<h2>MAST API Token<a class="headerlink" href="#mast-api-token" title="Link to this heading"></a></h2>
+<p>To access Roman Space Telescope data you will need a MAST token. This extra step ensures that no malicious bots crawl through the archive saturating resources. Please visit <cite>https://auth.mast.stsci.edu/token</cite>. You will need a MyST account, and then generate a <em>New Authorization Token</em>. Once you have it, add it to your environment variables file.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MAST_API_TOKEN</span><span class="o">=</span><span class="s1">'9999999999999999999'</span>
+</pre></div>
+</div>
+</section>
+<section id="gaia-archive-token">
+<h2>Gaia Archive Token<a class="headerlink" href="#gaia-archive-token" title="Link to this heading"></a></h2>
+<p>The ESA/Gaia archive has modified their timeouts for anonymous queries, which are now limited to 60 seconds. ROSALIA relies on Gaia / WISE / 2MASS catalog for the photometry of stars down to magnitude 15, and they can take 2-5 minutes. To launch those queries, users will be required to register at the <a class="reference external" href="https://gea.esac.esa.int/archive/">Gaia Archive</a> and add two additional environment variables to their systems, <em>GAIA_USER</em> and <em>GAIA_PASSWORD</em>, so <cite>astroquery.gaia.Gaia.login</cite> can run without timeouts or user input. Add the following variables to your environment file (.bashrc, .zshrc, or similar):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GAIA_USER</span><span class="o">=</span><span class="s1">'user'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GAIA_PASSWORD</span><span class="o">=</span><span class="s1">'password'</span>
 </pre></div>
 </div>
 </section>
