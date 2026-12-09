@@ -7,7 +7,7 @@ Bottleneck
 drizzlepac
 matplotlib
 miniutils
-numpy=>2.0.0
+numpy
 pandas
 scipy
 tqdm
@@ -27,9 +27,9 @@ ephem
 pysolar
 numexpr
 reproject
-romanisim @ git+https://github.com/spacetelescope/romanisim.git@main
-astroquery @ git+https://github.com/snbianco/astroquery.git@mast-beta-release 
-scipy>=1.18.0
+romanisim
+astroquery
+scipy
 pyarrow
 ephessos
 crds
