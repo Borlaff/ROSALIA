@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: rosalia-wfi
-Version: 1.4.0
+Version: 1.5.1
 Summary: A software to calibrate the sky background of Space Telescope images
 Author-email: "Alejandro S. Borlaff" <a.s.borlaff@nasa.gov>, "Pablo M. Sanchez-Alarcon" <pablo.m.sanchezalarcon@nasa.gov>
 License: BSD
@@ -60,7 +60,13 @@ Requires-Dist: twine
 Requires-Dist: psutil
 Requires-Dist: pysiaf
 Requires-Dist: stpsf
+Requires-Dist: urllib3
 Requires-Dist: ephessos
+Requires-Dist: s3fs
+Requires-Dist: zodipy
+Requires-Dist: pixel-clarity
+Requires-Dist: torch
+Requires-Dist: noisechisel-torch[fits]
 Requires-Dist: asdf-astropy>=0.11.0
 Dynamic: license-file
 
