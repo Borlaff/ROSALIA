@@ -40,3 +40,5 @@ dotenv
 roman_datamodels @ git+https://github.com/spacetelescope/roman_datamodels
 pixel-clarity
 xmltodict
+noisechisel-torch[fits]
+torch

@@ -40,3 +40,5 @@ dotenv
 roman_datamodels
 pixel-clarity
 xmltodict
+noisechisel_torch
+torch
