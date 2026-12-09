@@ -15,7 +15,7 @@ from .core import exposure
 try:
     __version__ = version("rosalia-wfi")
 except PackageNotFoundError:
-   __version__ = "1.4.0"
+   __version__ = "1.5.2"
 
 
 __author__ = "Alejandro S. Borlaff"
@@ -53,6 +53,32 @@ from . import (
     thermal as thermal,
     utils as utils,
 )
+
+
+# Ensuring that the environment variable ROSALIACACHE is set and the directory exists
+import os
+from rosalia.utils import ensure_directory
+from pathlib import Path
+
+if os.environ.get("MAST_API_TOKEN") is None:
+    print("You need a token to access MAST. Please set the environment variable MAST_API_TOKEN with your token.")
+    print("Visit https://auth.mast.stsci.edu/token to get your token.")
+
+if os.environ.get("ROSALIACACHE") is None:
+    print("ROSALIA cache directory has not been created yet.")
+    print("Setting a temporary cache directory to $HOME/rosalia_cache")
+    print("")
+    print("To avoid this message in the future, please create add a valid path to a ROSALIACACHE environment variable.")
+    print("Example, add the following line to your .bashrc or .zshrc file:")
+    print("export ROSALIACACHE=/path/to/rosalia/cache")
+    print("")
+    print("Stray-light models require NDI files to be downloaded and stored in the ROSALIACACHE directory.")
+    print("Visit the rosalia.readthedocs.io for more information.")
+
+    _ = ensure_directory(Path.home() / Path("rosalia_cache")) # Ensure the cache directory exists
+
+else:
+    _ = ensure_directory(os.environ.get("ROSALIACACHE")) # Ensure the cache directory exists
 
 __all__ = [
     "utils",

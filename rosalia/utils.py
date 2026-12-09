@@ -1900,3 +1900,59 @@ def get_ra_dec_arrays(fits_file, ext):
     
     return ra_array, dec_array
 
+import sys
+from pathlib import Path
+
+def ensure_directory(default_path=None) -> Path:
+    """
+    Checks if a directory exists. If missing, prompts the user for a path to create it.
+    
+    Args:
+        default_path: The default path to verify.
+        
+    Returns:
+        Path: The validated and created directory path.
+    """
+    target_path = Path(default_path)
+
+    # Check if the directory already exists
+    if target_path.exists() and target_path.is_dir():
+        print(f"Directory already exists: {target_path.resolve()}")
+        return target_path
+
+    print(f"Directory not found: '{target_path}'")
+    
+    # Prompt the user for a custom path or accept default
+    user_input = input(
+        f"Enter the path where you want to create the directory (press Enter to use '{default_path}'): "
+    ).strip()
+
+    # Use user-provided path if entered, otherwise fallback to default
+    if user_input:
+        target_path = Path(user_input)
+
+
+    try:
+        # Create the directory along with any missing parent folders
+        core_path = target_path / Path("CORE")
+        thermal_path = core_path / Path("THERMAL")
+        filters_path = core_path / Path("filters")
+        ndi_path = core_path / Path("NDI")
+        gaia_path = target_path / Path("cache") / Path("gaia_queries")
+
+        target_path.mkdir(parents=True, exist_ok=True)
+        core_path.mkdir(parents=True, exist_ok=True)
+        thermal_path.mkdir(parents=True, exist_ok=True)
+        filters_path.mkdir(parents=True, exist_ok=True)
+        ndi_path.mkdir(parents=True, exist_ok=True)
+        gaia_path.mkdir(parents=True, exist_ok=True)
+
+        print(f"Successfully created directory at: {target_path.resolve()}")
+        return target_path
+
+    except PermissionError as err:
+        print(f"Error: Insufficient permissions to create directory at '{target_path}'.", file=sys.stderr)
+        raise SystemExit(1) from err
+    except OSError as err:
+        print(f"Error: Invalid path or filesystem error: {err}", file=sys.stderr)
+        raise SystemExit(1) from err

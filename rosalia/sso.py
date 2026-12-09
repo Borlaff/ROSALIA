@@ -7,7 +7,7 @@ import time
 from tqdm import tqdm 
 from pathlib import Path
 from rosalia.horizons import get_jpl_observer_name
-from rosalia.utils import save_dict, load_dict
+from rosalia.utils import save_dict, load_dict, ensure_directory
 from scipy.interpolate import interp1d
 from scipy import interpolate
 from astropy.coordinates import SkyCoord
@@ -34,6 +34,8 @@ def sso_interpolators(observer="roman", start_epoch='2026-08-31', end_epoch=None
     ori_observer = observer
     observer = get_jpl_observer_name(observer)
     observer = "500@" + observer
+
+
 
     file_path = Path(os.environ["ROSALIACACHE"] + observer + "_ephem_interpolator.pkl")
 
