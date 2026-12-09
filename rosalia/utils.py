@@ -1899,3 +1899,4 @@ def get_ra_dec_arrays(fits_file, ext):
     ra_array, dec_array = wcs.array_index_to_world_values(y_indices, x_indices)
     
     return ra_array, dec_array
+
