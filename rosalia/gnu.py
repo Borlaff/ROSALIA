@@ -17,7 +17,7 @@ def detect_sources(data_list):
         #    print(f"Warning: {e}")
         #    print("Fallback to CPUs.")
         # res = noisechisel(data_list[i], device="cpu", numthreads=np.max([os.cpu_count()-2,1]))   # or device="cpu", numthreads=8
-        detections[:,:,i] = np.array(res.detections) 
+        detections[:,:,i] = np.array(res.detections.detach().cpu()) 
     return(detections)
 
 
